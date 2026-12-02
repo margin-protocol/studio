@@ -17,9 +17,11 @@
 /manifesto           03 MANIFESTO   工作室宣言：序言 + 四條協定
 /contact             04 CONTACT     聯絡與委託：四項服務（可帶主旨的 mailto）、信箱入口
 *                    404            FILE NOT FOUND
+
+/en/…                英文版：每一頁都有對應的 /en 網址（/en/、/en/archive、/en/archive/:id …）
 ```
 
-全站共用：頂部導覽（桌面橫列、手機摺疊選單）、日／夜模式切換、頁尾、跳到主要內容連結、首頁首次進入的 INITIALIZING ARCHIVE 動畫。
+全站共用：頂部導覽（桌面橫列、手機摺疊選單）、「中／EN」語言切換、日／夜模式切換、頁尾、跳到主要內容連結、首頁首次進入的 INITIALIZING ARCHIVE 動畫。
 
 ## 2. 首頁視覺設計說明
 
@@ -62,6 +64,11 @@ margin-protocol/
    │  ├─ works.js             ★ 作品檔案資料
    │  ├─ lab.js               ★ 實驗室紀錄
    │  └─ taxonomy.js          ★ 分類與開發狀態定義
+   ├─ i18n/
+   │  ├─ strings.js           ★ 介面文字（中文／英文）
+   │  ├─ lang.js              語言與網址的轉換（/en 前綴）
+   │  ├─ redirect.js          第一次進站的語言判斷、記住語言選擇
+   │  └─ useI18n.js           頁面元件取得目前語言與文字
    ├─ hooks/
    │  ├─ useTheme.js          日／夜模式
    │  └─ usePageMeta.js       各頁 title 與 description
@@ -105,11 +112,19 @@ npm run preview    # 在本機預覽打包後的版本
 
 **Logo**：符號標誌是依品牌規範重繪的向量檔 `src/components/LogoMark.jsx`，夜間為象牙色、日間自動改為檔案黑。品牌規範原圖放在 `docs/brand/brand-sheet-v1.jpg`。favicon、App 圖示、社群分享圖在 `public/`。
 
-**正式網址**：目前為 GitHub Pages 網址；更換時修改 `src/config/site.js` 的 `url` 與 `index.html` 的分享網址（詳見第 6 節）。
+**正式網址**：目前為 GitHub Pages 網址；更換時修改 `src/config/site.js` 的 `url` 與 `index.html` 的分享網址（詳見第 7 節）。
 
 **未完成的作品**：`status` 用 `concept`、`concept-dev`、`development` 或 `reserved`，`releaseDate` 填 `null`，`linkKey` 對應的網址填 `null`，詳情頁會顯示「外部連結尚未開放」。
 
-## 6. 部署：GitHub Pages
+## 6. 英文版（i18n）
+
+- **網址**：中文維持原本網址；英文版在 `/en` 底下（`/studio/en/archive/null/`），可直接分享與被搜尋引擎收錄。
+- **切換**：頂部導覽的「中／EN」（手機在選單最下方）。會停在同一頁、同一件作品，並保留檔案館的篩選條件（`?cat=…&q=…`）；選擇會存在 localStorage（`mp-lang`）。
+- **自動判斷**：只在進入中文網址時判斷，而且只轉到英文、從不轉回中文——存過「中文」就永遠不轉；存過「英文」會轉到對應的 /en 網址；沒存過時，瀏覽器語言清單完全沒有 `zh` 才轉。爬蟲與自動化瀏覽器（`navigator.webdriver`、bot UA）一律不轉。
+- **改英文文字**：介面文字在 `src/i18n/strings.js`；作品與實驗室在 `src/data/works.js`、`src/data/lab.js` 每一筆的 `en` 欄位（沒填的欄位會沿用中文）；品牌標語等在 `src/config/site.js` 的 `en`。新增作品時記得一起補 `en`。英文撇號請用直引號 `'`（思源宋體的 `’` 會顯示成全形）。
+- **SEO**：`npm run build` 會同時產生中英文每一頁的 HTML（`<html lang>` 分別為 `zh-Hant-TW`／`en`），各自有 canonical，並互相標示 `hreflang`（`x-default` 指向中文）；sitemap.xml 列出兩種語言並附 `xhtml:link` 對應；llms.txt 有英文段落。
+
+## 7. 部署：GitHub Pages
 
 網址：**https://margin-protocol.github.io/studio/**
 
@@ -136,7 +151,7 @@ git push
 
 - 因為網站在 `/studio/` 底下，`vite.config.js` 的 `base` 設為 `'/studio/'`。
 - 若 repo 改名為 `margin-protocol.github.io`，或綁定自訂網域，請把 `base` 改成 `'/'`，並更新 `src/config/site.js` 的 `url`（分享卡與 sitemap 會自動跟著改）與 `public/robots.txt` 的 Sitemap 網址。
-- 單頁應用程式路由：`npm run build` 會在打包後執行 `scripts/build-seo.mjs`，替每一頁（含每件作品）產生自己的 `index.html`，直接開啟或重新整理 `/studio/archive/off-page/` 會是正常的 200 頁面；其他網址由帶 `noindex` 的 `404.html` 接手。
+- 單頁應用程式路由：`npm run build` 會在打包後執行 `scripts/build-seo.mjs`，替每一頁（含每件作品、中英文兩種語言）產生自己的 `index.html`，直接開啟或重新整理 `/studio/archive/off-page/` 或 `/studio/en/archive/off-page/` 都會是正常的 200 頁面；其他網址由帶 `noindex` 的 `404.html` 接手。
 
 ### SEO
 
@@ -148,9 +163,9 @@ git push
 
 也可部署到 Cloudflare Pages：連接此 repo，Build command `npm run build`、Output directory `dist`，並把 `base` 改成 `'/'`。
 
-## 7. 品質與無障礙
+## 8. 品質與無障礙
 
-- 介面語言為繁體中文（`lang="zh-Hant-TW"`），英文段落另標 `lang="en"`
+- 介面語言：中文版 `lang="zh-Hant-TW"`（英文段落另標 `lang="en"`），英文版 `lang="en"`（品牌名「頁邊協定」另標中文）
 - 語意化 HTML：`header`、`nav`、`main`、`article`、`aside`、`dl`、每頁一個 `h1`
 - 鍵盤操作：跳到主要內容、可見的 focus 樣式、Esc 關閉手機選單與進場動畫、分類按鈕使用 `aria-pressed`、搜尋結果數量以 `aria-live` 播報
 - `prefers-reduced-motion`：Motion 的 `reducedMotion="user"` + CSS 全域縮短動畫 + 不播進場動畫
@@ -158,8 +173,7 @@ git push
 - 圖片封面使用 `loading="lazy"`、`decoding="async"`
 - 沒有後端、沒有 API Key、沒有登入或付款
 
-## 8. 下一步可擴充
+## 9. 下一步可擴充
 
 - 作品詳情加入圖片集、製作紀錄
 - 實驗室各筆紀錄加入日期與獨立頁面
-- 英文版介面（i18n）

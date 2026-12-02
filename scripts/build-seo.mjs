@@ -4,8 +4,9 @@
  * GitHub Pages 是靜態主機，單頁應用程式的子頁（例如 /studio/archive/null）
  * 原本只能靠 404.html 撐著，Google 會看到 404 狀態而不收錄。
  * 這支腳本會：
- *   1. 替每一頁產生自己的 index.html（標題、簡介、canonical、分享卡、結構化資料）
- *   2. 產生 sitemap.xml、llms.txt
+ *   1. 替每一頁產生自己的 index.html（標題、簡介、canonical、hreflang、分享卡、結構化資料）
+ *      中文頁在根目錄，英文頁在 /en/ 底下（例如 /studio/en/archive/null/）
+ *   2. 產生 sitemap.xml（含中英文互相對應的 xhtml:link）、llms.txt（含英文段落）
  *   3. 產生帶 noindex 的 404.html
  *
  * 新增作品只要改 src/data/works.js，這裡會自動跟上，不用動這支檔案。
@@ -18,8 +19,9 @@ import { fileURLToPath } from 'node:url'
 
 import { site } from '../src/config/site.js'
 import { getLink } from '../src/config/links.js'
-import { works } from '../src/data/works.js'
-import { experiments } from '../src/data/lab.js'
+import { works, localizeWork } from '../src/data/works.js'
+import { experiments, localizeExperiment } from '../src/data/lab.js'
+import { HTML_LANG, OG_LOCALE } from '../src/i18n/lang.js'
 import { getCategory, getStatus } from '../src/data/taxonomy.js'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -75,8 +77,60 @@ function workDate(w) {
 }
 
 const brand = `${site.name} ${site.nameZh}`
-const homeTitle = `${site.name}｜${site.nameZh}`
-const homeDescription = `${brand}——${site.description}${site.taglineEn}`
+
+// 各語言的固定文字（中文維持原本內容；英文版放在 /en/ 底下）
+const L = {
+  zh: {
+    htmlLang: HTML_LANG.zh,
+    ogLocale: OG_LOCALE.zh,
+    homeTitle: `${site.name}｜${site.nameZh}`,
+    homeDescription: `${brand}——${site.description}${site.taglineEn}`,
+    suffix: `｜${site.name}`,
+    works: '作品',
+    archive: '作品檔案館',
+    archiveDescription: '瀏覽 MARGIN PROTOCOL. 的作品檔案：數位產品、互動敘事、知識系統與實驗作品。',
+    lab: '實驗室',
+    labDescription: '尚未正式發布的作品、互動原型、AI 實驗與創意工具的研究紀錄。',
+    manifesto: '工作室宣言',
+    manifestoDescription: `${site.motto}——MARGIN PROTOCOL. 的創作理念。`,
+    motto: site.motto,
+    contact: '聯絡與委託',
+    contactDescription: '合作邀約、數位工具與網站開發、互動敘事設計、角色與世界觀創作。',
+    email: '信箱',
+    categoryLine: (cat, status) => `分類：${cat.labelZh}｜狀態：${status.label}`,
+    visit: '前往作品',
+    tagline: `${site.taglineEn} ${site.taglineZh}`,
+    description: site.description,
+    sep: '：',
+    kind: (k) => `（${k}）`,
+    noscript: '（此網站需要啟用 JavaScript 才能完整瀏覽檔案館。）',
+  },
+  en: {
+    htmlLang: HTML_LANG.en,
+    ogLocale: OG_LOCALE.en,
+    homeTitle: `${site.name} | ${site.taglineEn}`,
+    homeDescription: `${site.name} (${site.nameZh}) — ${site.en.description} ${site.taglineEn}`,
+    suffix: ` | ${site.name}`,
+    works: 'Works',
+    archive: 'Archive',
+    archiveDescription: 'Browse the files of MARGIN PROTOCOL.: digital products, interactive narratives, knowledge systems and experimental work.',
+    lab: 'Laboratory',
+    labDescription: 'Research notes on unreleased work, interactive prototypes, AI experiments and creative tools.',
+    manifesto: 'Manifesto',
+    manifestoDescription: `${site.en.motto} — the creative principles of MARGIN PROTOCOL.`,
+    motto: site.en.motto,
+    contact: 'Contact & Commissions',
+    contactDescription: 'Collaborations, digital tools and web development, interactive narrative design, characters and worldbuilding.',
+    email: 'E-mail',
+    categoryLine: (cat, status) => `Category: ${cat.label} | Status: ${status.labelEn ?? status.en}`,
+    visit: 'Visit the project',
+    tagline: `${site.taglineEn} ${site.en.tagline}`,
+    description: site.en.description,
+    sep: ': ',
+    kind: (k) => ` (${k})`,
+    noscript: '(This site needs JavaScript enabled to browse the full archive.)',
+  },
+}
 
 const sameAs = [
   'https://www.threads.net/@xiaxia_7575',
@@ -97,9 +151,12 @@ const ld = (obj) =>
   `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`
 
 const url = (path) => base + path.replace(/^\//, '')
+// route：不含語言前綴的路徑（例如 'archive/'）；英文版加上 en/
+const routePath = (route, lang) => (lang === 'en' ? `en/${route}` : route)
+const lurl = (route, lang) => url(routePath(route, lang))
 
 const orgId = `${base}#organization`
-const webId = `${base}#website`
+const webId = { zh: `${base}#website`, en: `${base}en/#website` }
 
 const organization = {
   '@type': 'Organization',
@@ -113,168 +170,191 @@ const organization = {
   slogan: site.taglineEn,
   description: `${site.description}${site.taglineZh}`,
   foundingDate: String(site.since),
-  knowsAbout: ['文學', '互動敘事', '藝術與設計', '創意程式', '數位產品'],
+  knowsAbout: ['文學', '互動敘事', '藝術與設計', '創意程式', '數位產品', 'literature', 'interactive narrative', 'art and design', 'creative coding', 'digital products'],
   sameAs,
 }
 
-const website = {
+const website = (lang) => ({
   '@type': 'WebSite',
-  '@id': webId,
+  '@id': webId[lang],
   name: site.name,
   alternateName: site.nameZh,
-  url: base,
-  inLanguage: 'zh-Hant-TW',
+  url: lurl('', lang),
+  inLanguage: HTML_LANG[lang],
   publisher: { '@id': orgId },
-}
+})
 
-function breadcrumb(items) {
+function breadcrumb(items, lang) {
   return {
     '@type': 'BreadcrumbList',
-    itemListElement: items.map(([name, path], i) => ({
+    itemListElement: items.map(([name, route], i) => ({
       '@type': 'ListItem',
       position: i + 1,
       name,
-      item: url(path),
+      item: lurl(route, lang),
     })),
   }
 }
 
 /* ---------- 每一頁的資料 ---------- */
 
-const pages = [
-  {
-    path: '',
-    title: homeTitle,
-    description: homeDescription,
-    lastmod: latest([fileDate('src/pages/Home.jsx', 'src/config/site.js', 'src/data/works.js')]),
-    ogType: 'website',
-    graph: [organization, website],
-    body: `
+function buildPages(lang) {
+  const T = L[lang]
+  const ws = works.map((w) => localizeWork(w, lang))
+  const exps = experiments.map((e) => localizeExperiment(e, lang))
+  const crumbs = (...items) => breadcrumb([[site.name, ''], ...items], lang)
+  const inLanguage = HTML_LANG[lang]
+
+  return [
+    {
+      route: '',
+      title: T.homeTitle,
+      description: T.homeDescription,
+      lastmod: latest([fileDate('src/pages/Home.jsx', 'src/config/site.js', 'src/data/works.js')]),
+      ogType: 'website',
+      graph: lang === 'en' ? [organization, website('en')] : [organization, website('zh')],
+      body: `
       <h1>${esc(brand)}</h1>
-      <p>${esc(site.taglineEn)} ${esc(site.taglineZh)}</p>
-      <p>${esc(site.description)}</p>
-      <h2>作品</h2>
-      <ul>${works
-        .map((w) => `<li><a href="${url(`archive/${w.id}/`)}">${esc(w.title)}</a>：${esc(w.summary)}</li>`)
+      <p>${esc(T.tagline)}</p>
+      <p>${esc(T.description)}</p>
+      <h2>${esc(T.works)}</h2>
+      <ul>${ws
+        .map((w) => `<li><a href="${lurl(`archive/${w.id}/`, lang)}">${esc(w.title)}</a>${T.sep}${esc(w.summary)}</li>`)
         .join('')}</ul>`,
-  },
-  {
-    path: 'archive/',
-    title: `作品檔案館｜${site.name}`,
-    lastmod: latest([fileDate('src/pages/Archive.jsx', 'src/data/works.js')]),
-    description: '瀏覽 MARGIN PROTOCOL. 的作品檔案：數位產品、互動敘事、知識系統與實驗作品。',
-    graph: [
-      {
-        '@type': 'CollectionPage',
-        name: '作品檔案館',
-        url: url('archive/'),
-        isPartOf: { '@id': webId },
-        mainEntity: {
-          '@type': 'ItemList',
-          itemListElement: works.map((w, i) => ({
-            '@type': 'ListItem',
-            position: i + 1,
-            url: url(`archive/${w.id}/`),
-            name: w.title,
-          })),
-        },
-      },
-      breadcrumb([[site.name, ''], ['作品檔案館', 'archive/']]),
-    ],
-    body: `
-      <h1>作品檔案館</h1>
-      <ul>${works
-        .map((w) => `<li><a href="${url(`archive/${w.id}/`)}">${esc(w.code)} ${esc(w.title)}</a>：${esc(w.summary)}</li>`)
-        .join('')}</ul>`,
-  },
-  ...works.map((w) => {
-    const name = w.subtitle ? `${w.title}｜${w.subtitle}` : w.title
-    const ext = getLink(w.linkKey)
-    const cat = getCategory(w.category)
-    return {
-      path: `archive/${w.id}/`,
-      title: `${w.code} ${w.title}｜${site.name}`,
-      description: w.summary,
-      lastmod: workDate(w),
-      ogType: 'article',
+    },
+    {
+      route: 'archive/',
+      title: `${T.archive}${T.suffix}`,
+      lastmod: latest([fileDate('src/pages/Archive.jsx', 'src/data/works.js')]),
+      description: T.archiveDescription,
       graph: [
         {
-          '@type': 'CreativeWork',
-          name,
-          alternateName: w.subtitle || undefined,
-          description: w.summary,
-          abstract: w.description.join(''),
-          url: url(`archive/${w.id}/`),
-          sameAs: ext || undefined,
-          genre: cat.labelZh,
-          keywords: w.tags.join(', '),
-          inLanguage: 'zh-Hant-TW',
-          image: ogImage,
-          creator: { '@id': orgId },
-          publisher: { '@id': orgId },
+          '@type': 'CollectionPage',
+          name: T.archive,
+          url: lurl('archive/', lang),
+          inLanguage,
+          isPartOf: { '@id': webId[lang] },
+          mainEntity: {
+            '@type': 'ItemList',
+            itemListElement: ws.map((w, i) => ({
+              '@type': 'ListItem',
+              position: i + 1,
+              url: lurl(`archive/${w.id}/`, lang),
+              name: w.title,
+            })),
+          },
         },
-        breadcrumb([[site.name, ''], ['作品檔案館', 'archive/'], [w.title, `archive/${w.id}/`]]),
+        crumbs([T.archive, 'archive/']),
       ],
       body: `
+      <h1>${esc(T.archive)}</h1>
+      <ul>${ws
+        .map((w) => `<li><a href="${lurl(`archive/${w.id}/`, lang)}">${esc(w.code)} ${esc(w.title)}</a>${T.sep}${esc(w.summary)}</li>`)
+        .join('')}</ul>`,
+    },
+    ...ws.map((w) => {
+      const name = w.subtitle ? `${w.title}${lang === 'en' ? ' — ' : '｜'}${w.subtitle}` : w.title
+      const ext = getLink(w.linkKey)
+      const cat = getCategory(w.category)
+      const source = works.find((x) => x.id === w.id)
+      const route = `archive/${w.id}/`
+      return {
+        route,
+        title: `${w.code} ${w.title}${T.suffix}`,
+        description: w.summary,
+        lastmod: workDate(source),
+        ogType: 'article',
+        graph: [
+          {
+            '@type': 'CreativeWork',
+            name,
+            alternateName: lang === 'en' ? source.title : w.subtitle || undefined,
+            description: w.summary,
+            abstract: w.description.join(lang === 'en' ? ' ' : ''),
+            url: lurl(route, lang),
+            sameAs: ext || undefined,
+            genre: lang === 'en' ? cat.label : cat.labelZh,
+            keywords: w.tags.join(', '),
+            inLanguage,
+            image: ogImage,
+            creator: { '@id': orgId },
+            publisher: { '@id': orgId },
+          },
+          crumbs([T.archive, 'archive/'], [w.title, route]),
+        ],
+        body: `
         <h1>${esc(name)}</h1>
         <p>${esc(w.summary)}</p>
         ${w.description.map((p) => `<p>${esc(p)}</p>`).join('')}
-        <p>分類：${esc(cat.labelZh)}｜狀態：${esc(getStatus(w.status).label)}</p>
-        ${ext ? `<p><a href="${esc(ext)}">前往作品</a></p>` : ''}`,
-    }
-  }),
-  {
-    path: 'laboratory/',
-    title: `實驗室｜${site.name}`,
-    lastmod: latest([fileDate('src/pages/Laboratory.jsx', 'src/data/lab.js')]),
-    description: '尚未正式發布的作品、互動原型、AI 實驗與創意工具的研究紀錄。',
-    graph: [breadcrumb([[site.name, ''], ['實驗室', 'laboratory/']])],
-    body: `
-      <h1>實驗室</h1>
-      <ul>${experiments
-        .map((e) => `<li>${esc(e.code)} ${esc(e.title)}（${esc(e.kind)}）：${esc(e.abstract)}</li>`)
+        <p>${esc(T.categoryLine(cat, getStatus(w.status)))}</p>
+        ${ext ? `<p><a href="${esc(ext)}">${esc(T.visit)}</a></p>` : ''}`,
+      }
+    }),
+    {
+      route: 'laboratory/',
+      title: `${T.lab}${T.suffix}`,
+      lastmod: latest([fileDate('src/pages/Laboratory.jsx', 'src/data/lab.js')]),
+      description: T.labDescription,
+      graph: [crumbs([T.lab, 'laboratory/'])],
+      body: `
+      <h1>${esc(T.lab)}</h1>
+      <ul>${exps
+        .map((e) => `<li>${esc(e.code)} ${esc(e.title)}${esc(T.kind(e.kind))}${T.sep}${esc(e.abstract)}</li>`)
         .join('')}</ul>`,
-  },
-  {
-    path: 'manifesto/',
-    title: `工作室宣言｜${site.name}`,
-    lastmod: latest([fileDate('src/pages/Manifesto.jsx', 'src/config/site.js')]),
-    description: `${site.motto}——MARGIN PROTOCOL. 的創作理念。`,
-    graph: [breadcrumb([[site.name, ''], ['工作室宣言', 'manifesto/']])],
-    body: `<h1>工作室宣言</h1><p>${esc(site.motto)}</p>`,
-  },
-  {
-    path: 'contact/',
-    title: `聯絡與委託｜${site.name}`,
-    lastmod: latest([fileDate('src/pages/Contact.jsx', 'src/config/site.js')]),
-    description: '合作邀約、數位工具與網站開發、互動敘事設計、角色與世界觀創作。',
-    graph: [
-      {
-        '@type': 'ContactPage',
-        name: '聯絡與委託',
-        url: url('contact/'),
-        isPartOf: { '@id': webId },
-        about: { '@id': orgId },
-      },
-      breadcrumb([[site.name, ''], ['聯絡與委託', 'contact/']]),
-    ],
-    body: `<h1>聯絡與委託</h1><p>合作邀約、數位工具與網站開發、互動敘事設計、角色與世界觀創作。</p><p>信箱：<a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p>`,
-  },
-]
+    },
+    {
+      route: 'manifesto/',
+      title: `${T.manifesto}${T.suffix}`,
+      lastmod: latest([fileDate('src/pages/Manifesto.jsx', 'src/config/site.js')]),
+      description: T.manifestoDescription,
+      graph: [crumbs([T.manifesto, 'manifesto/'])],
+      body: `<h1>${esc(T.manifesto)}</h1><p>${esc(T.motto)}</p>`,
+    },
+    {
+      route: 'contact/',
+      title: `${T.contact}${T.suffix}`,
+      lastmod: latest([fileDate('src/pages/Contact.jsx', 'src/config/site.js')]),
+      description: T.contactDescription,
+      graph: [
+        {
+          '@type': 'ContactPage',
+          name: T.contact,
+          url: lurl('contact/', lang),
+          inLanguage,
+          isPartOf: { '@id': webId[lang] },
+          about: { '@id': orgId },
+        },
+        crumbs([T.contact, 'contact/']),
+      ],
+      body: `<h1>${esc(T.contact)}</h1><p>${esc(T.contactDescription)}</p><p>${esc(T.email)}${T.sep}<a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p>`,
+    },
+  ].map((p) => ({ ...p, lang, path: routePath(p.route, lang) }))
+}
+
+const pages = [...buildPages('zh'), ...buildPages('en')]
 
 /* ---------- 產生 HTML ---------- */
 
 const template = readFileSync(join(dist, 'index.html'), 'utf8')
 
-function seoBlock({ path, title, description, ogType = 'website', graph, noindex = false }) {
-  const canonical = url(path)
+function seoBlock({ route = '', lang = 'zh', title, description, ogType = 'website', graph, noindex = false }) {
+  const canonical = lurl(route, lang)
+  const T = L[lang]
   const g = graph.map((n) => JSON.parse(JSON.stringify(n))) // 去掉 undefined 欄位
+  const alternates = noindex
+    ? []
+    : [
+        `<link rel="alternate" hreflang="${HTML_LANG.zh}" href="${lurl(route, 'zh')}" />`,
+        `<link rel="alternate" hreflang="${HTML_LANG.en}" href="${lurl(route, 'en')}" />`,
+        `<link rel="alternate" hreflang="x-default" href="${lurl(route, 'zh')}" />`,
+      ]
   return [
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(description)}" />`,
     noindex
       ? `<meta name="robots" content="noindex" />`
       : `<link rel="canonical" href="${canonical}" />`,
+    ...alternates,
     `<meta name="author" content="${esc(site.name)}" />`,
     `<meta property="og:type" content="${ogType}" />`,
     `<meta property="og:site_name" content="${esc(site.name)}" />`,
@@ -285,7 +365,8 @@ function seoBlock({ path, title, description, ogType = 'website', graph, noindex
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
     `<meta property="og:image:alt" content="${esc(`${brand}｜${site.taglineEn}`)}" />`,
-    `<meta property="og:locale" content="zh_TW" />`,
+    `<meta property="og:locale" content="${T.ogLocale}" />`,
+    `<meta property="og:locale:alternate" content="${L[lang === 'en' ? 'zh' : 'en'].ogLocale}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(title)}" />`,
     `<meta name="twitter:description" content="${esc(description)}" />`,
@@ -298,14 +379,16 @@ function seoBlock({ path, title, description, ogType = 'website', graph, noindex
 }
 
 function render(page) {
+  const lang = page.lang ?? 'zh'
   const html = template
+    .replace(/<html lang="[^"]*"/, `<html lang="${L[lang].htmlLang}"`)
     .replace(/[ \t]*<!-- SEO:START[\s\S]*?<!-- SEO:END -->/, seoBlock(page))
     .replace(
       /[ \t]*<!-- NOSCRIPT:START -->[\s\S]*?<!-- NOSCRIPT:END -->/,
       `    <noscript>
       <div style="padding:2rem;color:#F0EAE0;background:#17191F;font-family:serif;line-height:1.8">
         ${page.body.trim()}
-        <p>（此網站需要啟用 JavaScript 才能完整瀏覽檔案館。）</p>
+        <p>${L[lang].noscript}</p>
       </div>
     </noscript>`,
     )
@@ -327,12 +410,12 @@ for (const page of pages) {
 write(
   '404.html',
   render({
-    path: '',
-    title: `找不到檔案｜${site.name}`,
-    description: homeDescription,
+    route: '',
+    title: `找不到檔案 · File not found｜${site.name}`,
+    description: L.zh.homeDescription,
     graph: [],
     noindex: true,
-    body: `<h1>FILE NOT FOUND</h1><p><a href="${base}">回到 ${esc(site.name)}</a></p>`,
+    body: `<h1>FILE NOT FOUND</h1><p><a href="${base}">回到 ${esc(site.name)}</a> · <a href="${base}en/">Back to ${esc(site.name)}</a></p>`,
   }),
 )
 
@@ -340,12 +423,15 @@ write(
 
 for (const w of works) {
   for (const alias of w.aliases ?? []) {
-    const to = url(`archive/${w.id}/`)
-    write(
-      `archive/${alias}/index.html`,
-      `<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>${esc(w.title)}｜${esc(site.name)}</title><link rel="canonical" href="${to}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${to}"></head><body><p><a href="${to}">${esc(w.title)}</a></p></body></html>
+    for (const lang of ['zh', 'en']) {
+      const to = lurl(`archive/${w.id}/`, lang)
+      const title = localizeWork(w, lang).title
+      write(
+        `${routePath(`archive/${alias}/`, lang)}index.html`,
+        `<!doctype html><html lang="${HTML_LANG[lang]}"><head><meta charset="utf-8"><title>${esc(title)}${esc(L[lang].suffix)}</title><link rel="canonical" href="${to}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${to}"></head><body><p><a href="${to}">${esc(title)}</a></p></body></html>
 `,
-    )
+      )
+    }
   }
 }
 
@@ -355,13 +441,16 @@ const priority = (p) => (p === '' ? '1.0' : p === 'archive/' ? '0.9' : p.startsW
 write(
   'sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${pages
   .map(
     (p) => `  <url>
     <loc>${url(p.path)}</loc>
     <lastmod>${p.lastmod || today}</lastmod>
-    <priority>${priority(p.path)}</priority>
+    <priority>${priority(p.route)}</priority>
+    <xhtml:link rel="alternate" hreflang="${HTML_LANG.zh}" href="${lurl(p.route, 'zh')}" />
+    <xhtml:link rel="alternate" hreflang="${HTML_LANG.en}" href="${lurl(p.route, 'en')}" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="${lurl(p.route, 'zh')}" />
   </url>`,
   )
   .join('\n')}
@@ -403,7 +492,41 @@ ${experiments.map((e) => `- ${e.title}（${e.kind}）：${e.abstract}`).join('\n
 - [實驗室](${url('laboratory/')})
 - [工作室宣言](${url('manifesto/')})
 - [聯絡與委託](${url('contact/')})
+
+## English
+
+${site.name} (${site.nameZh}) is ${site.en.description.replace(/^An/, 'an')} ${site.en.motto}
+
+- English site: ${url('en/')}
+- Contact: ${site.email}
+- All works are published under the name ${site.name}
+
+### Works
+
+${works
+  .map((source) => {
+    const w = localizeWork(source, 'en')
+    const ext = getLink(w.linkKey)
+    return `- [${w.title}${w.subtitle ? ` — ${w.subtitle}` : ''}](${url(`en/archive/${w.id}/`)}): ${w.summary}${ext ? ` (Project: ${ext})` : ''}`
+  })
+  .join('\n')}
+
+### Laboratory
+
+${experiments
+  .map((source) => {
+    const e = localizeExperiment(source, 'en')
+    return `- ${e.title} (${e.kind}): ${e.abstract}`
+  })
+  .join('\n')}
+
+### Pages
+
+- [Archive](${url('en/archive/')})
+- [Laboratory](${url('en/laboratory/')})
+- [Manifesto](${url('en/manifesto/')})
+- [Contact & Commissions](${url('en/contact/')})
 `,
 )
 
-console.log(`build-seo：已產生 ${pages.length} 個頁面、404.html、sitemap.xml、llms.txt`)
+console.log(`build-seo：已產生 ${pages.length} 個頁面（中英文）、404.html、sitemap.xml、llms.txt`)

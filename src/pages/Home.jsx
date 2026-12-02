@@ -8,6 +8,7 @@ import WorkCard from '../components/WorkCard.jsx'
 import { works } from '../data/works.js'
 import { site } from '../config/site.js'
 import { usePageMeta } from '../hooks/usePageMeta.js'
+import { useI18n } from '../i18n/useI18n.js'
 
 const ease = [0.22, 1, 0.36, 1]
 const rise = (delay = 0) => ({
@@ -24,6 +25,8 @@ const reveal = {
 
 export default function Home() {
   usePageMeta(null)
+  const { t, lp, isEn } = useI18n()
+  const motto = isEn ? site.en.motto : site.motto
   const featured = works.filter((w) => w.featured)
 
   return (
@@ -50,27 +53,29 @@ export default function Home() {
               >
                 PROTOCOL<span className="text-mist">.</span>
               </motion.span>
-              <motion.span className="zh-title mt-6 block text-2xl text-muted sm:text-3xl" {...rise(0.6)}>
+              <motion.span lang="zh-Hant-TW" className="zh-title mt-6 block text-2xl text-muted sm:text-3xl" {...rise(0.6)}>
                 頁邊協定
               </motion.span>
             </h1>
 
             <motion.div className="mt-10 border-l border-mist/50 pl-5" {...rise(0.8)}>
               <p className="font-serif text-xl italic sm:text-2xl">{site.taglineEn}</p>
-              <p className="zh-title mt-2 text-muted">{site.taglineZh}</p>
+              <p className={isEn ? 'mt-2 font-serif text-lg text-muted' : 'zh-title mt-2 text-muted'}>
+                {isEn ? site.en.tagline : site.taglineZh}
+              </p>
             </motion.div>
 
             <motion.div className="mt-10 flex flex-wrap items-center gap-4" {...rise(1)}>
               <Link
-                to="/archive"
+                to={lp('/archive')}
                 className="group inline-flex items-center gap-3 border border-fg/80 bg-fg px-6 py-3 text-bg transition-colors hover:bg-transparent hover:text-fg"
               >
-                <span className="ui-zh">進入檔案館</span>
+                {!isEn && <span className="ui-zh">{t.home.enter}</span>}
                 <span className="file-code">ENTER ARCHIVE</span>
                 <ArrowRight size={16} strokeWidth={1.5} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </Link>
-              <Link to="/manifesto" className="ui-zh border-b border-line pb-1 text-muted transition-colors hover:border-mist hover:text-fg">
-                閱讀宣言 →
+              <Link to={lp('/manifesto')} className="ui-zh border-b border-line pb-1 text-muted transition-colors hover:border-mist hover:text-fg">
+                {t.home.readManifesto}
               </Link>
             </motion.div>
           </div>
@@ -95,10 +100,10 @@ export default function Home() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="file-code text-bronze">SELECTED FILES</p>
-            <h2 id="featured-title" className="zh-title mt-2 text-3xl">精選檔案</h2>
+            <h2 id="featured-title" className="zh-title mt-2 text-3xl">{t.home.selected}</h2>
           </div>
-          <Link to="/archive" className="ui-zh inline-flex items-center gap-2 text-muted hover:text-fg">
-            查看全部 <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />
+          <Link to={lp('/archive')} className="ui-zh inline-flex items-center gap-2 text-muted hover:text-fg">
+            {t.home.viewAll} <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />
           </Link>
         </div>
         <ul className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
@@ -115,17 +120,18 @@ export default function Home() {
         <motion.div className="grid gap-10 border-y border-line py-16 md:grid-cols-[1fr_1.6fr]" {...reveal}>
           <div>
             <p className="file-code text-bronze">ABOUT THE STUDIO</p>
-            <h2 id="about-title" className="zh-title mt-2 text-3xl">關於頁邊協定</h2>
+            <h2 id="about-title" className="zh-title mt-2 text-3xl">{t.home.aboutTitle}</h2>
           </div>
           <div className="prose-mp max-w-xl text-muted">
-            <p className="zh-title text-lg leading-relaxed text-fg sm:text-xl lg:whitespace-nowrap">「{site.motto}」</p>
-            <p>
-              MARGIN PROTOCOL. 是一間獨立創作工作室，在文學、互動敘事、藝術設計與創意程式之間工作。我們寫故事，也寫讓故事運作的系統；做工具，也讓工具帶著一點溫度。
-            </p>
-            <p>
-              頁邊，是書頁上留給註記、疑問與另一種讀法的位置。我們把作品放在那裡。
-            </p>
-            <Link to="/manifesto" className="file-code mt-6 inline-flex items-center gap-2 text-mist hover:text-fg">
+            {isEn ? (
+              <p className="zh-title text-lg leading-relaxed text-fg sm:text-xl">“{motto}”</p>
+            ) : (
+              <p className="zh-title text-lg leading-relaxed text-fg sm:text-xl lg:whitespace-nowrap">「{motto}」</p>
+            )}
+            {t.home.aboutBody.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+            <Link to={lp('/manifesto')} className="file-code mt-6 inline-flex items-center gap-2 text-mist hover:text-fg">
               03 MANIFESTO <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />
             </Link>
           </div>
@@ -138,14 +144,14 @@ export default function Home() {
           <div className="faint-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
           <div className="relative">
             <p className="file-code text-bronze">04 / CONTACT</p>
-            <h2 id="contact-title" className="zh-title mt-4 text-3xl">在頁邊留下一則訊息</h2>
-            <p className="mx-auto mt-4 max-w-md text-muted">合作邀約、數位工具與網站開發、互動敘事與角色世界觀創作。</p>
+            <h2 id="contact-title" className="zh-title mt-4 text-3xl">{t.home.contactTitle}</h2>
+            <p className="mx-auto mt-4 max-w-md text-muted">{t.home.contactBody}</p>
             <Link
-              to="/contact"
+              to={lp('/contact')}
               className="mt-8 inline-flex items-center gap-3 border border-mist/70 px-6 py-3 text-fg transition-colors hover:bg-mist hover:text-bg"
             >
               <Mail size={16} strokeWidth={1.5} aria-hidden="true" />
-              <span className="ui-zh">聯絡與委託</span>
+              <span className="ui-zh">{t.home.contactCta}</span>
             </Link>
           </div>
         </motion.div>

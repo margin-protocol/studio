@@ -146,6 +146,16 @@
     letter-spacing: 0.08em;
   }
 
+  /* 英文版（<html lang="en">）：中文用的標題與小標改用 Cormorant Garamond、收緊字距 */
+  .zh-title:lang(en) {
+    font-family: var(--mp-serif);
+    letter-spacing: 0.02em;
+  }
+
+  .ui-zh:lang(en) {
+    letter-spacing: 0.03em;
+  }
+
   /* 文章段落 */
   .prose-mp p + p {
     margin-top: 1.25em;

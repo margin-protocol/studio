@@ -7,17 +7,21 @@ import Page from '../components/Page.jsx'
 import PageHeading from '../components/PageHeading.jsx'
 import WorkCard from '../components/WorkCard.jsx'
 import { works } from '../data/works.js'
-import { categories, getCategory, getStatus } from '../data/taxonomy.js'
+import { categories, categoryLabel, getCategory, getStatus } from '../data/taxonomy.js'
 import { usePageMeta } from '../hooks/usePageMeta.js'
+import { useI18n } from '../i18n/useI18n.js'
 
 function matches(work, q) {
   if (!q) return true
   const cat = getCategory(work.category)
   const status = getStatus(work.status)
+  // 中英文內容一起搜尋，不論在哪個語言版本都找得到
+  const en = work.en ?? {}
   const haystack = [
     work.code, work.title, work.subtitle, work.summary,
     ...(work.description ?? []), ...(work.tags ?? []),
-    cat.label, cat.labelZh, status.label, status.en,
+    en.title, en.subtitle, en.summary, ...(en.description ?? []), ...(en.tags ?? []),
+    cat.label, cat.labelZh, status.label, status.en, status.labelEn,
   ]
     .filter(Boolean)
     .join(' ')
@@ -30,7 +34,8 @@ function matches(work, q) {
 }
 
 export default function Archive() {
-  usePageMeta('作品檔案館', '瀏覽 MARGIN PROTOCOL. 的作品檔案：數位產品、互動敘事、知識系統與實驗作品。')
+  const { t, lang } = useI18n()
+  usePageMeta(t.archive.title, t.archive.description)
 
   // 篩選條件同步到網址（?cat=narrative&q=角色），可直接分享
   const [params, setParams] = useSearchParams()
@@ -49,17 +54,17 @@ export default function Archive() {
     [q, cat],
   )
 
-  const filters = [{ id: 'all', label: 'ALL', labelZh: '全部' }, ...categories]
+  const filters = [{ id: 'all', label: t.archive.all, labelZh: t.archive.all }, ...categories]
 
   return (
     <Page>
-      <PageHeading code="01" title="ARCHIVE" titleZh="作品檔案館">
-        <p>每一份檔案都是一件作品。依分類篩選，或輸入關鍵字檢索。</p>
+      <PageHeading code="01" title="ARCHIVE" titleZh={t.archive.heading}>
+        <p>{t.archive.intro}</p>
       </PageHeading>
 
-      <section aria-label="檢索條件" className="sticky top-16 z-30 border-b border-line bg-bg/85 backdrop-blur-md">
+      <section aria-label={t.archive.filters} className="sticky top-16 z-30 border-b border-line bg-bg/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-4 sm:px-8 md:flex-row md:items-center md:justify-between">
-          <div role="group" aria-label="作品分類" className="flex flex-wrap gap-2">
+          <div role="group" aria-label={t.archive.categories} className="flex flex-wrap gap-2">
             {filters.map((f) => {
               const active = cat === f.id
               return (
@@ -72,21 +77,21 @@ export default function Archive() {
                     active ? 'border-mist bg-mist text-bg' : 'border-line text-muted hover:border-mist/60 hover:text-fg'
                   }`}
                 >
-                  {f.labelZh}
+                  {categoryLabel(f, lang)}
                 </button>
               )
             })}
           </div>
 
           <div className="relative md:w-72">
-            <label htmlFor="archive-search" className="sr-only">搜尋作品</label>
+            <label htmlFor="archive-search" className="sr-only">{t.archive.search}</label>
             <Search size={15} strokeWidth={1.5} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true" />
             <input
               id="archive-search"
               type="search"
               value={q}
               onChange={(e) => update('q', e.target.value)}
-              placeholder="搜尋檔案編號、名稱、關鍵字…"
+              placeholder={t.archive.placeholder}
               autoComplete="off"
               className="w-full border border-line bg-card/60 py-2 pl-9 pr-9 text-sm text-fg placeholder:text-muted/70 focus:border-mist focus:outline-none"
             />
@@ -94,7 +99,7 @@ export default function Archive() {
               <button
                 type="button"
                 onClick={() => update('q', '')}
-                aria-label="清除搜尋文字"
+                aria-label={t.archive.clearSearch}
                 className="absolute right-2 top-1/2 grid h-6 w-6 -translate-y-1/2 place-items-center text-muted hover:text-fg"
               >
                 <X size={14} strokeWidth={1.5} />
@@ -104,9 +109,9 @@ export default function Archive() {
         </div>
       </section>
 
-      <section aria-label="作品列表" className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
+      <section aria-label={t.archive.list} className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
         <p className="ui-zh mb-8 text-muted" aria-live="polite">
-          共 {results.length} 份檔案
+          {t.archive.count(results.length)}
         </p>
 
         {results.length > 0 ? (
@@ -129,13 +134,13 @@ export default function Archive() {
         ) : (
           <div className="border border-dashed border-line px-6 py-16 text-center">
             <p className="file-code text-bronze">NO MATCHING FILES</p>
-            <p className="mt-3 text-muted">沒有符合條件的檔案。</p>
+            <p className="mt-3 text-muted">{t.archive.empty}</p>
             <button
               type="button"
               onClick={() => setParams(new URLSearchParams(), { replace: true })}
               className="ui-zh mt-6 border border-line px-4 py-2 text-muted hover:border-mist hover:text-fg"
             >
-              清除所有條件
+              {t.archive.clearAll}
             </button>
           </div>
         )}

@@ -21,6 +21,14 @@ export const site = {
   email: 'marginprotocol.studio@gmail.com',
 
   since: 2026,
+
+  // 英文版（/en）使用的文字；品牌名稱 MARGIN PROTOCOL.／頁邊協定 不翻譯
+  en: {
+    tagline: 'Between words and systems, another possibility.',
+    motto: 'Every story has its main text. We create what lies beyond it.',
+    description:
+      'An independent studio working across literature, interactive narrative, art and design, creative code and digital products.',
+  },
 }
 
 /** 判斷信箱是否仍是 placeholder */

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
+import { useI18n } from '../i18n/useI18n.js'
 
 const KEY = 'mp-intro-seen'
 const DURATION = 1900 // 毫秒；保持短暫，不阻礙操作
@@ -19,10 +20,10 @@ function shouldShow() {
   }
   // 系統開啟「減少動態」時直接略過進場動畫
   if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return false
-  // 只在首頁首次進入時播放；直接開啟作品連結的訪客不需要等待
+  // 只在首頁（中文 / 或英文 /en）首次進入時播放；直接開啟作品連結的訪客不需要等待
   const home = import.meta.env.BASE_URL // 例如 '/studio/'
-  const path = window.location.pathname
-  return path === home || path === home.replace(/\/$/, '')
+  const path = window.location.pathname.replace(/\/$/, '')
+  return path === home.replace(/\/$/, '') || path === `${home}en`
 }
 
 /**
@@ -32,6 +33,7 @@ function shouldShow() {
  */
 export default function IntroOverlay() {
   const [show, setShow] = useState(shouldShow)
+  const { t } = useI18n()
 
   const dismiss = useCallback(() => setShow(false), [])
 
@@ -61,7 +63,7 @@ export default function IntroOverlay() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.6, ease: 'easeInOut' } }}
           role="status"
-          aria-label="正在開啟檔案館"
+          aria-label={t.intro.label}
         >
           <div className="faint-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
           <div className="relative w-[min(88vw,420px)]">
@@ -99,7 +101,7 @@ export default function IntroOverlay() {
             onClick={dismiss}
             className="file-code absolute bottom-8 right-8 border border-line px-4 py-2 text-muted transition-colors hover:border-mist hover:text-fg"
           >
-            SKIP
+            {t.intro.skip}
           </button>
         </motion.div>
       )}

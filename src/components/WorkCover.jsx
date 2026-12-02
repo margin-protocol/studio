@@ -1,4 +1,5 @@
 import { useId } from 'react'
+import { useI18n } from '../i18n/useI18n.js'
 
 /**
  * 作品封面
@@ -6,11 +7,12 @@ import { useId } from 'react'
  * - 沒有圖片 → 依 work.motif 產生幾何封面，不使用任何來源不明的圖片
  */
 export default function WorkCover({ work, className = '', large = false }) {
+  const { t } = useI18n()
   if (work.cover) {
     return (
       <img
         src={work.cover.startsWith('/') ? import.meta.env.BASE_URL + work.cover.slice(1) : work.cover}
-        alt={`${work.title} 封面`}
+        alt={t.coverImage(work.title)}
         loading="lazy"
         decoding="async"
         className={`aspect-[16/10] w-full object-cover ${className}`}
@@ -20,7 +22,7 @@ export default function WorkCover({ work, className = '', large = false }) {
 
   return (
     <div className={`relative aspect-[16/10] w-full overflow-hidden bg-card ${className}`}>
-      <GeneratedCover motif={work.motif} code={work.code} large={large} />
+      <GeneratedCover motif={work.motif} code={work.code} large={large} label={t.cover(work.code)} />
     </div>
   )
 }
@@ -29,13 +31,13 @@ const stroke = 'var(--mp-mist)'
 const bronze = 'var(--mp-bronze)'
 const fg = 'var(--mp-fg)'
 
-function GeneratedCover({ motif, code, large }) {
+function GeneratedCover({ motif, code, large, label }) {
   const uid = useId().replace(/:/g, '')
   const grid = `grid-${uid}`
   const glow = `glow-${uid}`
 
   return (
-    <svg viewBox="0 0 400 250" className="absolute inset-0 h-full w-full" role="img" aria-label={`${code} 幾何封面`}>
+    <svg viewBox="0 0 400 250" className="absolute inset-0 h-full w-full" role="img" aria-label={label}>
       <defs>
         <pattern id={grid} width="20" height="20" patternUnits="userSpaceOnUse">
           <path d="M20 0H0V20" fill="none" stroke="var(--mp-line)" strokeWidth="0.6" />

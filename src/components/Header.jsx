@@ -5,16 +5,19 @@ import { Menu, Moon, Sun, X } from 'lucide-react'
 import { navItems } from './navigation.js'
 import { useTheme } from '../hooks/useTheme.js'
 import LogoMark from './LogoMark.jsx'
+import LangToggle from './LangToggle.jsx'
+import { useI18n } from '../i18n/useI18n.js'
 
 function ThemeToggle() {
   const { theme, toggle } = useTheme()
+  const { t } = useI18n()
   const isDark = theme === 'dark'
   return (
     <button
       type="button"
       onClick={toggle}
-      aria-label={isDark ? '切換為日間模式' : '切換為夜間模式'}
-      title={isDark ? '日間模式' : '夜間模式'}
+      aria-label={isDark ? t.header.toLight : t.header.toDark}
+      title={isDark ? t.header.lightTitle : t.header.darkTitle}
       className="grid h-9 w-9 place-items-center rounded-full border border-line text-muted transition-colors hover:border-mist hover:text-fg"
     >
       {isDark ? <Sun size={16} strokeWidth={1.5} /> : <Moon size={16} strokeWidth={1.5} />}
@@ -25,6 +28,7 @@ function ThemeToggle() {
 export default function Header() {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
+  const { t, lp, isEn } = useI18n()
 
   // 換頁時收起手機選單
   useEffect(() => setOpen(false), [pathname])
@@ -40,20 +44,20 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-bg/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
-        <Link to="/" className="group flex items-center gap-3" aria-label="MARGIN PROTOCOL. 回到首頁">
+        <Link to={lp('/')} className="group flex items-center gap-3" aria-label={t.header.home}>
           <LogoMark className="h-8 w-auto transition-transform duration-500 group-hover:-translate-y-0.5" />
           <span className="font-serif text-lg tracking-[0.12em] text-fg sm:text-xl">
             MARGIN PROTOCOL<span className="text-mist">.</span>
           </span>
-          <span className="hidden text-xs tracking-[0.2em] text-muted sm:inline">頁邊協定</span>
+          <span lang="zh-Hant-TW" className="hidden text-xs tracking-[0.2em] text-muted sm:inline">頁邊協定</span>
         </Link>
 
-        <nav aria-label="主選單" className="hidden md:block">
+        <nav aria-label={t.header.mainNav} className="hidden md:block">
           <ul className="flex items-center gap-1">
             {navItems.slice(1).map((item) => (
               <li key={item.to}>
                 <NavLink
-                  to={item.to}
+                  to={lp(item.to)}
                   className={({ isActive }) =>
                     `group relative block px-3 py-2 transition-colors ${
                       isActive ? 'text-fg' : 'text-muted hover:text-fg'
@@ -79,6 +83,9 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <div className="hidden md:block">
+            <LangToggle />
+          </div>
           <ThemeToggle />
           <button
             type="button"
@@ -86,7 +93,7 @@ export default function Header() {
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="mobile-nav"
-            aria-label={open ? '關閉選單' : '開啟選單'}
+            aria-label={open ? t.header.closeMenu : t.header.openMenu}
           >
             {open ? <X size={16} strokeWidth={1.5} /> : <Menu size={16} strokeWidth={1.5} />}
           </button>
@@ -97,7 +104,7 @@ export default function Header() {
         {open && (
           <motion.nav
             id="mobile-nav"
-            aria-label="手機選單"
+            aria-label={t.header.mobileNav}
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
@@ -108,7 +115,7 @@ export default function Header() {
               {navItems.map((item) => (
                 <li key={item.to} className="border-b border-line last:border-0">
                   <NavLink
-                    to={item.to}
+                    to={lp(item.to)}
                     end={item.to === '/'}
                     className={({ isActive }) =>
                       `flex items-baseline gap-4 py-3.5 ${isActive ? 'text-fg' : 'text-muted'}`
@@ -116,10 +123,14 @@ export default function Header() {
                   >
                     <span className="file-code text-bronze">{item.code}</span>
                     <span className="file-code">{item.label}</span>
-                    <span className="ml-auto text-sm">{item.labelZh}</span>
+                    <span className="ml-auto text-sm">{isEn ? item.labelEn : item.labelZh}</span>
                   </NavLink>
                 </li>
               ))}
+              <li className="flex items-center justify-between pt-4">
+                <span className="file-code text-muted">{t.header.language}</span>
+                <LangToggle />
+              </li>
             </ul>
           </motion.nav>
         )}

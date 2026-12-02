@@ -3,9 +3,13 @@ import { ArrowUpRight } from 'lucide-react'
 import WorkCover from './WorkCover.jsx'
 import StatusBadge from './StatusBadge.jsx'
 import { getCategory } from '../data/taxonomy.js'
+import { localizeWork } from '../data/works.js'
+import { useI18n } from '../i18n/useI18n.js'
 
 /** 檔案卡片：上方索引標籤 + 封面 + 基本資料，整張可點擊進入詳情頁 */
-export default function WorkCard({ work, headingLevel = 'h3' }) {
+export default function WorkCard({ work: source, headingLevel = 'h3' }) {
+  const { lang, lp } = useI18n()
+  const work = localizeWork(source, lang)
   const Heading = headingLevel
   const cat = getCategory(work.category)
 
@@ -30,7 +34,7 @@ export default function WorkCard({ work, headingLevel = 'h3' }) {
 
           <Heading className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <Link
-              to={`/archive/${work.id}`}
+              to={lp(`/archive/${work.id}`)}
               className="shrink-0 font-serif text-2xl tracking-wide after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
             >
               {work.title}

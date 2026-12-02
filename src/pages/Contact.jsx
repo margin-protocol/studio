@@ -5,6 +5,7 @@ import Page from '../components/Page.jsx'
 import PageHeading from '../components/PageHeading.jsx'
 import { site, isEmailConfigured, mailto } from '../config/site.js'
 import { usePageMeta } from '../hooks/usePageMeta.js'
+import { useI18n } from '../i18n/useI18n.js'
 
 const services = [
   {
@@ -12,35 +13,40 @@ const services = [
     title: '合作邀約',
     en: 'Collaboration',
     body: '展覽、出版、跨領域計畫或任何想一起嘗試的事。',
+    bodyEn: 'Exhibitions, publishing, cross-disciplinary projects — or anything you would like to try together.',
   },
   {
     code: 'C-02',
     title: '數位工具與網站開發',
     en: 'Digital Tools & Web',
     body: '個人網站、作品集、生活工具與小型數位產品的設計與開發。',
+    bodyEn: 'Design and development of personal websites, portfolios, everyday tools and small digital products.',
   },
   {
     code: 'C-03',
     title: '互動敘事設計',
     en: 'Interactive Narrative',
     body: '互動小說、實境遊戲、敘事型網頁與故事體驗的結構設計。',
+    bodyEn: 'Structural design for interactive fiction, live-action games, narrative websites and story experiences.',
   },
   {
     code: 'C-04',
     title: '角色與世界觀創作',
     en: 'Characters & Worlds',
     body: '角色設定、世界觀架構、設定資料庫與長期連載的故事世界。',
+    bodyEn: 'Character design, world architecture, setting databases and story-worlds built for long-running serials.',
   },
 ]
 
 export default function Contact() {
-  usePageMeta('聯絡與委託', '合作邀約、數位工具與網站開發、互動敘事設計、角色與世界觀創作。')
+  const { t, isEn } = useI18n()
+  usePageMeta(t.contact.title, t.contact.description)
   const ready = isEmailConfigured()
 
   return (
     <Page>
-      <PageHeading code="04" title="CONTACT" titleZh="聯絡與委託">
-        <p>如果你有一個故事、一個系統，或一個還說不清楚的想法，歡迎來信。</p>
+      <PageHeading code="04" title="CONTACT" titleZh={t.contact.heading}>
+        <p>{t.contact.intro}</p>
       </PageHeading>
 
       {import.meta.env.DEV && !ready && (
@@ -63,15 +69,21 @@ export default function Contact() {
             >
               <div className="group flex h-full flex-col p-6 transition-colors hover:bg-card/50 sm:p-8">
                 <p className="file-code text-bronze">{s.code}</p>
-                <h3 className="zh-title mt-3 text-xl">{s.title}</h3>
-                <p className="font-serif italic text-muted" lang="en">{s.en}</p>
-                <p className="mt-4 flex-1 text-sm leading-relaxed text-muted">{s.body}</p>
+                {isEn ? (
+                  <h3 className="mt-3 font-serif text-2xl tracking-wide">{s.en}</h3>
+                ) : (
+                  <>
+                    <h3 className="zh-title mt-3 text-xl">{s.title}</h3>
+                    <p className="font-serif italic text-muted" lang="en">{s.en}</p>
+                  </>
+                )}
+                <p className="mt-4 flex-1 text-sm leading-relaxed text-muted">{isEn ? s.bodyEn : s.body}</p>
                 {ready && (
                   <a
-                    href={mailto(`[${s.title}] 來自 MARGIN PROTOCOL. 網站`)}
+                    href={mailto(t.contact.subject(isEn ? s.en : s.title))}
                     className="ui-zh mt-6 inline-flex items-center gap-1.5 text-mist hover:text-fg"
                   >
-                    以此主旨來信 <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
+                    {t.contact.mailWithSubject} <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
                   </a>
                 )}
               </div>
@@ -89,17 +101,17 @@ export default function Contact() {
               <>
                 <p className="mt-5 font-serif text-2xl tracking-wide sm:text-3xl">{site.email}</p>
                 <a
-                  href={mailto('來自 MARGIN PROTOCOL. 網站的訊息')}
+                  href={mailto(t.contact.generalSubject)}
                   className="mt-8 inline-flex items-center gap-3 border border-mist/70 px-6 py-3 transition-colors hover:bg-mist hover:text-bg"
                 >
                   <Mail size={16} strokeWidth={1.5} aria-hidden="true" />
-                  <span className="ui-zh">寫信給頁邊協定</span>
+                  <span className="ui-zh">{t.contact.writeUs}</span>
                 </a>
               </>
             ) : (
-              <p className="zh-title mt-5 text-xl text-muted">聯絡信箱即將開放</p>
+              <p className="zh-title mt-5 text-xl text-muted">{t.contact.soon}</p>
             )}
-            <p className="mt-6 text-sm text-muted">來信請簡述需求、時程與預算範圍，我們會盡快回覆。</p>
+            <p className="mt-6 text-sm text-muted">{t.contact.note}</p>
           </div>
         </div>
       </section>

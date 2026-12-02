@@ -4,22 +4,25 @@ import { ArrowUpRight } from 'lucide-react'
 import Page from '../components/Page.jsx'
 import PageHeading from '../components/PageHeading.jsx'
 import StatusBadge from '../components/StatusBadge.jsx'
-import { experiments } from '../data/lab.js'
+import { experiments, localizeExperiment } from '../data/lab.js'
 import { getLink } from '../config/links.js'
 import { usePageMeta } from '../hooks/usePageMeta.js'
+import { useI18n } from '../i18n/useI18n.js'
 
 export default function Laboratory() {
-  usePageMeta('實驗室', '尚未正式發布的作品、互動原型、AI 實驗與創意工具的研究紀錄。')
+  const { t, lang, isEn } = useI18n()
+  usePageMeta(t.lab.title, t.lab.description)
 
   return (
     <Page>
-      <PageHeading code="02" title="LABORATORY" titleZh="實驗室">
-        <p>尚未正式發布的作品、互動原型、AI 實驗與創意工具。以下為研究日誌，內容可能隨時變動。</p>
+      <PageHeading code="02" title="LABORATORY" titleZh={t.lab.heading}>
+        <p>{t.lab.intro}</p>
       </PageHeading>
 
-      <section aria-label="實驗紀錄" className="mx-auto max-w-4xl px-5 py-14 sm:px-8">
+      <section aria-label={t.lab.list} className="mx-auto max-w-4xl px-5 py-14 sm:px-8">
         <ol className="space-y-10">
-          {experiments.map((exp, i) => {
+          {experiments.map((source, i) => {
+            const exp = localizeExperiment(source, lang)
             const url = getLink(exp.linkKey)
             return (
               <motion.li
@@ -41,7 +44,7 @@ export default function Laboratory() {
 
                   <div className="grid gap-6 p-5 sm:grid-cols-[1fr_1.3fr] sm:p-8">
                     <div>
-                      <h2 className="zh-title text-2xl">{exp.title}</h2>
+                      <h2 className={isEn ? 'font-serif text-3xl tracking-wide' : 'zh-title text-2xl'}>{exp.title}</h2>
                       <p className="mt-3 text-sm leading-relaxed text-muted">{exp.abstract}</p>
                       {url && (
                         <a
@@ -50,8 +53,8 @@ export default function Laboratory() {
                           rel="noopener noreferrer"
                           className="ui-zh mt-5 inline-flex items-center gap-1.5 text-mist hover:text-fg"
                         >
-                          查看原型 <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
-                          <span className="sr-only">（另開新視窗）</span>
+                          {t.lab.viewPrototype} <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
+                          <span className="sr-only">{t.newWindow}</span>
                         </a>
                       )}
                     </div>

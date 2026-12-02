@@ -21,6 +21,9 @@
  *   motif        幾何封面圖樣：'calendar' | 'pages' | 'lattice' | 'void' | 'door' | 'phone' | 'chairs'
  *   gallery      作品圖集（可省略）：[{ src: '/works/<id>/01.webp', alt: '圖片說明' }]，圖片放在 public/works/<id>/
  *   featured     是否顯示在首頁精選
+ *   en           英文版（/en）文字：title、subtitle、summary、description、tags、chapters、closing
+ *                沒填的欄位沿用中文；chapters 依順序對應，圖片沿用中文版
+ *                英文撇號請用直引號 '（思源宋體的 ’ 會顯示成全形）
  */
 
 export const works = [
@@ -41,6 +44,15 @@ export const works = [
     linkKey: 'littleDays',
     cover: null,
     motif: 'calendar',
+    en: {
+      subtitle: 'A quiet log for everyday intervals',
+      summary: 'For the small things you only ever ask about afterwards — when was the last time? — so the everyday leaves a trail.',
+      description: [
+        'little-days is a tool for reminders and records. It never presses you to do everything perfectly; it simply remembers for you — the last time you changed the litter, watered the plants, or called someone, and which day that was.',
+        'Repetition has a way of dissolving our sense of time. This tool tries to leave a few traces in those easily forgotten intervals, something you can turn back and look at.',
+      ],
+      tags: ['everyday', 'reminders', 'records', 'PWA', 'tool'],
+    },
     featured: false,
   },
   {
@@ -60,6 +72,15 @@ export const works = [
     linkKey: 'offPage',
     cover: null,
     motif: 'pages',
+    en: {
+      subtitle: 'The Forked Page',
+      summary: 'A doorway to characters, worlds and interactive narrative — the place where stories branch away from the main text.',
+      description: [
+        'Off-Page gathers characters, worldbuilding and interactive narrative. It is like the folded corner of a book: not on the main line, yet hiding another path.',
+        'It is an entrance to many story-worlds. Behind each door are its own rules, its own people, and passages not yet finished.',
+      ],
+      tags: ['characters', 'worldbuilding', 'interactive narrative', 'narrative'],
+    },
     featured: true,
   },
   {
@@ -79,6 +100,15 @@ export const works = [
     linkKey: 'lexnote',
     cover: null,
     motif: 'lattice',
+    en: {
+      subtitle: 'A legal knowledge base',
+      summary: 'A knowledge base of exam points, past questions, doctrine maps and case law — making the relations between provisions visible.',
+      description: [
+        'LEXNOTE is a legal knowledge base: exam points, past questions, doctrine maps and judgments held in one system, so that knowledge once scattered across notes and pages can be linked together and searched anew.',
+        'The public version needs no account; your data stays in your own browser.',
+      ],
+      tags: ['law', 'exam points', 'case law', 'doctrine maps', 'knowledge base'],
+    },
     featured: false,
   },
   {
@@ -98,6 +128,14 @@ export const works = [
     playKey: 'playNull',
     cover: null,
     motif: 'void',
+    en: {
+      subtitle: 'The Unclassified',
+      summary: 'When everyone can be predicted, only you cannot be classified. An interactive narrative world built around a risk-prediction system.',
+      description: [
+        'NULL is a near-future interactive narrative world built around a risk-prediction system. The system assigns everyone a score — and the story begins with those who cannot be sorted, the ones marked as null.',
+      ],
+      tags: ['science fiction', 'interactive narrative', 'systems', 'experimental'],
+    },
     featured: true,
   },
   {
@@ -118,6 +156,16 @@ export const works = [
     playKey: 'playSeventhRegistry',
     cover: null,
     motif: 'door',
+    en: {
+      title: 'The Seventh Registry',
+      subtitle: 'One marriage record, a thousand lives',
+      summary: 'In the underworld\'s marriage registry, an original contract has been damaged. You and your partner must cross into other worlds and live three lives before the bond can hold again.',
+      description: [
+        'The Seventh Registry is an underworld fantasy told as interactive narrative. The original marriage contract binding two partners has torn; to mend it, you pass through ancient, modern, fantasy and future worlds to complete the Trial of Three Realms.',
+        'Before you enter, you can set the names, appearance, gender, personality and starting relationship of yourself and your partner. The characters you choose stay with you through every life — they are never swapped along the way.',
+      ],
+      tags: ['underworld', 'interactive narrative', 'fantasy', 'many worlds', 'narrative'],
+    },
     featured: true,
   },
   {
@@ -138,6 +186,17 @@ export const works = [
     linkKey: 'phoneWidget',
     cover: null,
     motif: 'phone',
+    en: {
+      title: 'Phone Widget',
+      subtitle: 'A character for your home screen',
+      summary: 'Lets a character live on your iPhone home screen and speak to you as the hours pass. There whenever you glance down — no app to open.',
+      description: [
+        'An iPhone home-screen widget built with Scriptable. The character speaks differently by morning or night, weekday, season, workday or day off; reminds you to take an umbrella, put on a jacket, drink water or charge your phone; and remembers how many days you have known each other, saving something special for anniversaries.',
+        'Tap to pat her head, pinch her cheek, hold her hand or hug her — each gesture has its own response. Tap a line of dialogue to open a chat and talk with her. She also leaves a diary entry every day.',
+        'You can build one yourself by following the guide, or commission a version with your own character.',
+      ],
+      tags: ['iPhone', 'home screen', 'Scriptable', 'characters', 'chat', 'widget'],
+    },
     featured: false,
   },
   {
@@ -159,6 +218,17 @@ export const works = [
     playKey: 'playTheUnfinishedLove',
     cover: null,
     motif: 'chairs',
+    en: {
+      title: 'The Unfinished Love',
+      subtitle: 'Love, in the imperfect tense',
+      summary: 'The divorce papers are already on the table, but no one has signed. An AI interactive narrative about marriage, choice and farewell.',
+      description: [
+        'The Unfinished Love is an AI interactive narrative about marriage, divorce negotiation and the choices a relationship asks of us. It begins with a divorce agreement not yet signed: you may try to mend things, or choose to leave.',
+        'You set the background of the marriage yourself, and the story moves through free conversation and interaction. Your partner has a will of their own — they may accept, refuse, hesitate, or name their own terms. Reconciliation is not promised, and no ending is written in advance.',
+        'Housework, money, promises and the things left unsaid are all part of a marriage. Played on ChelizAI.',
+      ],
+      tags: ['marriage', 'divorce negotiation', 'interactive narrative', 'AI interaction', 'ChelizAI', 'narrative'],
+    },
     featured: true,
   },
   {
@@ -215,9 +285,59 @@ export const works = [
       },
     ],
     closing: '她們，正在書頁之間等你。',
+    en: {
+      title: 'Between the Pages',
+      subtitle: 'Life beyond the story',
+      summary: 'Beyond the story, there is life. Hatch eggs, collect, set out on raids, cook, and take photos on outings with the residents who live between the pages. No download — just open it on your phone.',
+      description: [
+        'Between the Pages is a collect-and-raise mini-game that runs in your phone\'s browser, formerly known as Siang Collector. Beyond the story, there is life: every soul born of a pen stroke has a home of its own here.',
+        'Keep an egg warm, fill it with energy, and welcome one resident after another. Send three of them out together on raids, cook with the ingredients they bring home, then let them wander off and return with travel photos. There is no need to learn everything at once — raise one egg first, and let the household grow lively in its own time.',
+        'It all begins with Siang: more than a hundred Siangs, each with a temperament and a small story of her own. Turn the page, and behind the first door lies Otherworld: Inkmark Jianghu. No download needed — add it to your home screen and it works like any app.',
+      ],
+      tags: ['collecting', 'raising', 'hatching', 'raids', 'cooking', 'mini-game', 'PWA', 'game'],
+      chapters: [
+        {
+          title: 'Hatch · Collect',
+          lead: 'Raise one egg first, then welcome resident after resident',
+          text: 'Keep an egg warm and fill it with energy, and the residents arrive one by one. The compendium keeps their stories, their affection, and the day the two of you met.',
+        },
+        {
+          title: 'Raids',
+          lead: 'Choose three residents and press on, chapter by chapter',
+          text: 'Choose three residents, set out as a party and press on, chapter by chapter. Pairings whose affection is full may awaken hidden bonds.',
+        },
+        {
+          title: 'Cooking',
+          lead: 'Cook with the ingredients brought back from raids',
+          text: 'Every resident has her own tastes. Keep feeding them, and you will find the secret favourite each one has been hiding.',
+        },
+        {
+          title: 'Outings · Photos',
+          lead: 'Convenience stores, the seaside, night markets — they come home with photos',
+          text: 'Send them out to wander and they bring back travel photos; or open the camera and take a picture with her that belongs only to the two of you.',
+        },
+        {
+          title: 'Worlds Beyond the World',
+          lead: 'It all begins with Siang — and other stories wait behind the door',
+          text: 'The founding series of Siangs: strawberries, umbrellas, night owls, every county and city in Taiwan, every kind of weather and festival — more than a hundred, each with a small story. Turn the page, and the first door pushed open is Otherworld: Inkmark Jianghu, where the taciturn ink-robed guard Wen Zhishui and a cast of wanderers with secrets of their own wait on the other side of the page.',
+        },
+      ],
+      closing: 'They are waiting for you, between the pages.',
+    },
     featured: false,
   },
 ]
+
+/** 依語言取出作品資料（英文版用 en 欄位覆蓋；章節圖片沿用原本的） */
+export function localizeWork(work, lang) {
+  if (!work || lang !== 'en' || !work.en) return work
+  const { en } = work
+  return {
+    ...work,
+    ...en,
+    chapters: work.chapters?.map((c, i) => ({ ...c, ...(en.chapters?.[i] ?? {}) })),
+  }
+}
 
 export function getWork(id) {
   return works.find((w) => w.id === id || w.aliases?.includes(id)) ?? null

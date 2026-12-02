@@ -6,16 +6,17 @@ import Page from '../components/Page.jsx'
 import WorkCover from '../components/WorkCover.jsx'
 import StatusBadge from '../components/StatusBadge.jsx'
 import NotFound from './NotFound.jsx'
-import { works, getWork } from '../data/works.js'
+import { works, getWork, localizeWork } from '../data/works.js'
 import { getCategory } from '../data/taxonomy.js'
 import { getLink } from '../config/links.js'
 import { usePageMeta } from '../hooks/usePageMeta.js'
+import { useI18n } from '../i18n/useI18n.js'
 
-function formatDate(iso) {
+function formatDate(iso, locale) {
   if (!iso) return null
   const d = new Date(`${iso}T00:00:00`)
   if (Number.isNaN(d.getTime())) return iso
-  return d.toLocaleDateString('zh-TW', { year: 'numeric', month: 'long', day: 'numeric' })
+  return d.toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' })
 }
 
 /** public/ 底下的圖片路徑要接上網站的 base（GitHub Pages 是 /studio/） */
@@ -25,31 +26,32 @@ function asset(path) {
 
 export default function WorkDetail() {
   const { id } = useParams()
-  const work = getWork(id)
-  usePageMeta(work ? `${work.code} ${work.title}` : '找不到檔案', work?.summary)
+  const { t, lang, lp, isEn } = useI18n()
+  const work = localizeWork(getWork(id), lang)
+  usePageMeta(work ? `${work.code} ${work.title}` : t.work.notFound, work?.summary)
 
   if (!work) return <NotFound />
-  if (work.id !== id) return <Navigate to={`/archive/${work.id}`} replace />
+  if (work.id !== id) return <Navigate to={lp(`/archive/${work.id}`)} replace />
 
   const cat = getCategory(work.category)
   const url = getLink(work.linkKey)
   const playUrl = getLink(work.playKey)
   const index = works.findIndex((w) => w.id === work.id)
-  const prev = works[index - 1]
-  const next = works[index + 1]
+  const prev = localizeWork(works[index - 1], lang)
+  const next = localizeWork(works[index + 1], lang)
 
   const meta = [
-    ['檔案編號', <span className="font-mono">{work.code}</span>],
-    ['分類', `${cat.label}／${cat.labelZh}`],
-    ['開發狀態', <StatusBadge status={work.status} />],
-    ['發布日期', formatDate(work.releaseDate) ?? '未公開'],
+    [t.work.code, <span className="font-mono">{work.code}</span>],
+    [t.work.category, isEn ? cat.label : `${cat.label}／${cat.labelZh}`],
+    [t.work.status, <StatusBadge status={work.status} />],
+    [t.work.released, formatDate(work.releaseDate, t.work.dateLocale) ?? t.work.unreleased],
   ]
 
   return (
     <Page>
       <div className="mx-auto max-w-5xl px-5 pt-10 sm:px-8">
-        <Link to="/archive" className="ui-zh inline-flex items-center gap-2 text-muted hover:text-fg">
-          <ArrowLeft size={14} strokeWidth={1.5} aria-hidden="true" /> 返回檔案館
+        <Link to={lp('/archive')} className="ui-zh inline-flex items-center gap-2 text-muted hover:text-fg">
+          <ArrowLeft size={14} strokeWidth={1.5} aria-hidden="true" /> {t.work.back}
         </Link>
       </div>
 
@@ -68,7 +70,9 @@ export default function WorkDetail() {
             <p className="file-code text-bronze">{cat.label}</p>
             <h1 className="mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-2">
               <span className="font-serif text-5xl tracking-wide sm:text-6xl">{work.title}</span>
-              {work.subtitle && <span className="zh-title text-xl text-muted">{work.subtitle}</span>}
+              {work.subtitle && (
+                <span className={isEn ? 'font-serif text-2xl italic text-muted' : 'zh-title text-xl text-muted'}>{work.subtitle}</span>
+              )}
             </h1>
             <p className="mt-5 max-w-2xl text-lg text-muted">{work.summary}</p>
           </header>
@@ -88,14 +92,14 @@ export default function WorkDetail() {
               ))}
 
               {work.tags?.length > 0 && (
-                <ul className="mt-8 flex flex-wrap gap-2" aria-label="關鍵字">
-                  {work.tags.map((t) => (
-                    <li key={t}>
+                <ul className="mt-8 flex flex-wrap gap-2" aria-label={t.work.keywords}>
+                  {work.tags.map((tag) => (
+                    <li key={tag}>
                       <Link
-                        to={`/archive?q=${encodeURIComponent(t)}`}
+                        to={lp(`/archive?q=${encodeURIComponent(tag)}`)}
                         className="file-code border border-line px-2.5 py-1 normal-case text-muted hover:border-mist hover:text-fg"
                       >
-                        #{t}
+                        #{tag}
                       </Link>
                     </li>
                   ))}
@@ -103,7 +107,7 @@ export default function WorkDetail() {
               )}
             </motion.div>
 
-            <aside aria-label="檔案資料">
+            <aside aria-label={t.work.metaLabel}>
               <dl className="border-t border-line">
                 {meta.map(([k, v]) => (
                   <div key={k} className="flex items-baseline justify-between gap-4 border-b border-line py-3 text-sm">
@@ -121,21 +125,21 @@ export default function WorkDetail() {
                     rel="noopener noreferrer"
                     className="group inline-flex w-full items-center justify-between border border-fg/80 bg-fg px-5 py-3 text-bg transition-colors hover:bg-transparent hover:text-fg"
                   >
-                    <span className="ui-zh">前往作品網站</span>
+                    <span className="ui-zh">{t.work.visit}</span>
                     <ArrowUpRight size={16} strokeWidth={1.5} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-                    <span className="sr-only">（另開新視窗）</span>
+                    <span className="sr-only">{t.newWindow}</span>
                   </a>
                 ) : work.requestPlay ? (
                   <Link
-                    to="/contact"
+                    to={lp('/contact')}
                     className="group inline-flex w-full items-center justify-between border border-fg/80 bg-fg px-5 py-3 text-bg transition-colors hover:bg-transparent hover:text-fg"
                   >
-                    <span className="ui-zh">索取遊玩連結</span>
+                    <span className="ui-zh">{t.work.requestPlay}</span>
                     <ArrowRight size={16} strokeWidth={1.5} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                   </Link>
                 ) : (
                   <p className="border border-dashed border-line px-5 py-3 text-sm text-muted">
-                    <span className="file-code mr-2 text-bronze">LINK</span>外部連結尚未開放
+                    <span className="file-code mr-2 text-bronze">LINK</span>{t.work.linkClosed}
                   </p>
                 )}
                 {playUrl && (
@@ -145,9 +149,9 @@ export default function WorkDetail() {
                     rel="noopener noreferrer"
                     className="group mt-3 inline-flex w-full items-center justify-between border border-mist/70 px-5 py-3 text-fg transition-colors hover:border-mist hover:bg-mist/15"
                   >
-                    <span className="ui-zh">前往遊玩</span>
+                    <span className="ui-zh">{t.work.play}</span>
                     <ArrowUpRight size={16} strokeWidth={1.5} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-                    <span className="sr-only">{playUrl.includes('cheliz.ai') ? '（另開新視窗，前往 ChelizAI）' : '（另開新視窗）'}</span>
+                    <span className="sr-only">{playUrl.includes('cheliz.ai') ? t.newWindowCheliz : t.newWindow}</span>
                   </a>
                 )}
               </div>
@@ -155,7 +159,7 @@ export default function WorkDetail() {
           </div>
 
           {work.video && (
-            <section className="border-t border-line p-6 sm:p-10" aria-label="介紹影片">
+            <section className="border-t border-line p-6 sm:p-10" aria-label={t.work.film}>
               <h2 className="file-code mb-4 text-bronze">FILM</h2>
               <video
                 src={asset(work.video.src)}
@@ -170,7 +174,7 @@ export default function WorkDetail() {
           )}
 
           {work.chapters?.length > 0 && (
-            <section className="border-t border-line p-6 sm:p-10" aria-label="作品介紹">
+            <section className="border-t border-line p-6 sm:p-10" aria-label={t.work.chapters}>
               <h2 className="file-code mb-8 text-bronze">CHAPTERS</h2>
               <ol className="space-y-14 sm:space-y-20">
                 {work.chapters.map((c, i) => (
@@ -180,7 +184,7 @@ export default function WorkDetail() {
                   >
                     <img
                       src={asset(c.image)}
-                      alt={`${c.title}：${c.lead}`}
+                      alt={t.work.imageAlt(c.title, c.lead)}
                       loading="lazy"
                       decoding="async"
                       className={`mx-auto aspect-[9/16] w-48 border border-line object-cover sm:w-full ${i % 2 ? 'sm:order-2' : ''}`}
@@ -199,12 +203,12 @@ export default function WorkDetail() {
                   <p className="font-serif text-2xl tracking-wide sm:text-3xl">{work.closing}</p>
                   {work.requestPlay && (
                     <>
-                      <p className="mt-3 text-muted">目前採索取連結遊玩</p>
+                      <p className="mt-3 text-muted">{t.work.requestPlayNote}</p>
                       <Link
-                        to="/contact"
+                        to={lp('/contact')}
                         className="group mt-6 inline-flex items-center gap-3 border border-mist/70 px-5 py-3 text-fg transition-colors hover:border-mist hover:bg-mist/15"
                       >
-                        <span className="ui-zh">索取遊玩連結</span>
+                        <span className="ui-zh">{t.work.requestPlay}</span>
                         <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
                       </Link>
                     </>
@@ -215,7 +219,7 @@ export default function WorkDetail() {
           )}
 
           {work.gallery?.length > 0 && (
-            <section className="border-t border-line p-6 sm:p-10" aria-label="作品圖集">
+            <section className="border-t border-line p-6 sm:p-10" aria-label={t.work.gallery}>
               <h2 className="file-code mb-4 text-bronze">GALLERY</h2>
               <ul className="flex snap-x gap-4 overflow-x-auto pb-3">
                 {work.gallery.map((g) => (
@@ -235,19 +239,19 @@ export default function WorkDetail() {
         </div>
       </motion.article>
 
-      <nav aria-label="其他檔案" className="mx-auto mt-12 grid max-w-5xl gap-4 px-5 sm:grid-cols-2 sm:px-8">
+      <nav aria-label={t.work.others} className="mx-auto mt-12 grid max-w-5xl gap-4 px-5 sm:grid-cols-2 sm:px-8">
         {prev ? (
-          <Link to={`/archive/${prev.id}`} className="group border border-line p-5 hover:border-mist/60">
+          <Link to={lp(`/archive/${prev.id}`)} className="group border border-line p-5 hover:border-mist/60">
             <span className="ui-zh inline-flex items-center gap-2 text-muted">
-              <ArrowLeft size={14} strokeWidth={1.5} aria-hidden="true" /> 上一份 · <span className="file-code">{prev.code}</span>
+              <ArrowLeft size={14} strokeWidth={1.5} aria-hidden="true" /> {t.work.prev} · <span className="file-code">{prev.code}</span>
             </span>
             <span className="mt-2 block font-serif text-xl">{prev.title}</span>
           </Link>
         ) : <span />}
         {next && (
-          <Link to={`/archive/${next.id}`} className="group border border-line p-5 text-right hover:border-mist/60">
+          <Link to={lp(`/archive/${next.id}`)} className="group border border-line p-5 text-right hover:border-mist/60">
             <span className="ui-zh inline-flex items-center gap-2 text-muted">
-              下一份 · <span className="file-code">{next.code}</span> <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />
+              {t.work.next} · <span className="file-code">{next.code}</span> <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />
             </span>
             <span className="mt-2 block font-serif text-xl">{next.title}</span>
           </Link>
