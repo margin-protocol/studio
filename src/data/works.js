@@ -129,7 +129,7 @@ export const works = [
     cover: null,
     motif: 'void',
     en: {
-      subtitle: 'The Unclassified',
+      subtitle: 'null', // 湘 12/2：「無分類者」的英文就是 null
       summary: 'When everyone can be predicted, only you cannot be classified. An interactive narrative world built around a risk-prediction system.',
       description: [
         'NULL is a near-future interactive narrative world built around a risk-prediction system. The system assigns everyone a score — and the story begins with those who cannot be sorted, the ones marked as null.',
@@ -290,7 +290,7 @@ export const works = [
       subtitle: 'Life beyond the story',
       summary: 'Beyond the story, there is life. Hatch eggs, collect, set out on raids, cook, and take photos on outings with the residents who live between the pages. No download — just open it on your phone.',
       description: [
-        'Between the Pages is a collect-and-raise mini-game that runs in your phone\'s browser, formerly known as Siang Collector. Beyond the story, there is life: every soul born of a pen stroke has a home of its own here.',
+        'Between the Pages is a collect-and-raise mini-game that runs in your phone\'s browser. Beyond the story, there is life: every soul born of a pen stroke has a home of its own here.',
         'Keep an egg warm, fill it with energy, and welcome one resident after another. Send three of them out together on raids, cook with the ingredients they bring home, then let them wander off and return with travel photos. There is no need to learn everything at once — raise one egg first, and let the household grow lively in its own time.',
         'It all begins with Siang: more than a hundred Siangs, each with a temperament and a small story of her own. Turn the page, and behind the first door lies Otherworld: Inkmark Jianghu. No download needed — add it to your home screen and it works like any app.',
       ],
