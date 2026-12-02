@@ -12,6 +12,7 @@
  */
 
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -27,6 +28,51 @@ const base = site.url.replace(/\/?$/, '/') // https://margin-protocol.github.io/
 const ogImage = `${base}og-image.png`
 const logo = `${base}apple-touch-icon.png`
 const today = new Date().toISOString().slice(0, 10)
+
+/* ---------- sitemap 的 lastmod：用 git 記錄的最後修改日 ---------- */
+// 每一頁對應到自己的原始檔；作品頁只看 works.js 裡「那一筆作品」和它的連結最後被改的日期。
+// 部署流程（deploy.yml）用 fetch-depth: 0 取得完整歷史；沒有 git 時退回打包當天。
+
+const git = (args) => {
+  try {
+    return execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+  } catch {
+    return ''
+  }
+}
+const toDate = (sec) => new Date(Number(sec) * 1000).toISOString().slice(0, 10)
+const latest = (dates) => dates.filter(Boolean).sort().at(-1) || today
+
+function fileDate(...files) {
+  const t = git(['log', '-1', '--format=%ct', '--', ...files])
+  return t ? toDate(t) : null
+}
+
+// git blame 指定行範圍（1 起算、含頭尾），回傳其中最新的 commit 日期
+function blameDate(file, start, end) {
+  const out = git(['blame', '--line-porcelain', '-L', `${start},${end}`, '--', file])
+  const times = [...out.matchAll(/^committer-time (\d+)$/gm)].map((m) => Number(m[1]))
+  // 尚未 commit 的行 committer-time 是現在，也一併算進去（等同今天）
+  return times.length ? toDate(Math.max(...times)) : null
+}
+
+function workDate(w) {
+  const worksFile = 'src/data/works.js'
+  const lines = readFileSync(join(root, worksFile), 'utf8').split('\n')
+  const start = lines.findIndex((l) => l.trim() === `id: '${w.id}',`)
+  if (start < 0) return fileDate(worksFile)
+  let end = lines.findIndex((l, i) => i > start && /^ {4}id: '/.test(l))
+  if (end < 0) end = lines.findIndex((l, i) => i > start && /^\]/.test(l))
+  if (end < 0) end = lines.length
+  const dates = [blameDate(worksFile, start + 1, end)]
+  const linksFile = 'src/config/links.js'
+  const linkLines = readFileSync(join(root, linksFile), 'utf8').split('\n')
+  for (const key of [w.linkKey, w.playKey].filter(Boolean)) {
+    const i = linkLines.findIndex((l) => l.trim().startsWith(`${key}:`))
+    if (i >= 0) dates.push(blameDate(linksFile, i + 1, i + 1))
+  }
+  return latest(dates)
+}
 
 const brand = `${site.name} ${site.nameZh}`
 const homeTitle = `${site.name}｜${site.nameZh}`
@@ -100,6 +146,7 @@ const pages = [
     path: '',
     title: homeTitle,
     description: homeDescription,
+    lastmod: latest([fileDate('src/pages/Home.jsx', 'src/config/site.js', 'src/data/works.js')]),
     ogType: 'website',
     graph: [organization, website],
     body: `
@@ -114,6 +161,7 @@ const pages = [
   {
     path: 'archive/',
     title: `作品檔案館｜${site.name}`,
+    lastmod: latest([fileDate('src/pages/Archive.jsx', 'src/data/works.js')]),
     description: '瀏覽 MARGIN PROTOCOL. 的作品檔案：數位產品、互動敘事、知識系統與實驗作品。',
     graph: [
       {
@@ -147,6 +195,7 @@ const pages = [
       path: `archive/${w.id}/`,
       title: `${w.code} ${w.title}｜${site.name}`,
       description: w.summary,
+      lastmod: workDate(w),
       ogType: 'article',
       graph: [
         {
@@ -177,6 +226,7 @@ const pages = [
   {
     path: 'laboratory/',
     title: `實驗室｜${site.name}`,
+    lastmod: latest([fileDate('src/pages/Laboratory.jsx', 'src/data/lab.js')]),
     description: '尚未正式發布的作品、互動原型、AI 實驗與創意工具的研究紀錄。',
     graph: [breadcrumb([[site.name, ''], ['實驗室', 'laboratory/']])],
     body: `
@@ -188,6 +238,7 @@ const pages = [
   {
     path: 'manifesto/',
     title: `工作室宣言｜${site.name}`,
+    lastmod: latest([fileDate('src/pages/Manifesto.jsx', 'src/config/site.js')]),
     description: `${site.motto}——MARGIN PROTOCOL. 的創作理念。`,
     graph: [breadcrumb([[site.name, ''], ['工作室宣言', 'manifesto/']])],
     body: `<h1>工作室宣言</h1><p>${esc(site.motto)}</p>`,
@@ -195,6 +246,7 @@ const pages = [
   {
     path: 'contact/',
     title: `聯絡與委託｜${site.name}`,
+    lastmod: latest([fileDate('src/pages/Contact.jsx', 'src/config/site.js')]),
     description: '合作邀約、數位工具與網站開發、互動敘事設計、角色與世界觀創作。',
     graph: [
       {
@@ -308,7 +360,7 @@ ${pages
   .map(
     (p) => `  <url>
     <loc>${url(p.path)}</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${p.lastmod || today}</lastmod>
     <priority>${priority(p.path)}</priority>
   </url>`,
   )

@@ -1,6 +1,6 @@
 name: Deploy to GitHub Pages
 
-# 每次推到 main：安裝套件 → 打包 → 發布到 GitHub Pages
+# 每次推到 main：依 package-lock.json 安裝套件 → 打包 → 發布到 GitHub Pages
 on:
   push:
     branches: [main]
@@ -20,10 +20,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # 完整 git 歷史：sitemap 的 lastmod 依各頁原始檔最後修改日產生
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-audit --no-fund
+          cache: npm
+      - run: npm ci --no-audit --no-fund
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
