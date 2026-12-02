@@ -99,7 +99,7 @@ export default function Contact() {
             <h2 id="mail-title" className="file-code text-bronze">E-MAIL</h2>
             {ready ? (
               <>
-                <p className="mt-5 font-serif text-2xl tracking-wide sm:text-3xl">{site.email}</p>
+                <p className="mt-5 font-serif text-xl tracking-wide break-all sm:text-3xl">{site.email}</p>
                 <a
                   href={mailto(t.contact.generalSubject)}
                   className="mt-8 inline-flex items-center gap-3 border border-mist/70 px-6 py-3 transition-colors hover:bg-mist hover:text-bg"
