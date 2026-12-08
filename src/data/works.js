@@ -18,7 +18,8 @@
  *   playKey      遊玩連結代號（可省略），有填才會顯示「前往遊玩」
  *   cover        封面圖片路徑，例如 '/covers/little-days.webp'（放在 public/covers/）
  *                填 null 時使用程式產生的幾何封面
- *   motif        幾何封面圖樣：'calendar' | 'pages' | 'lattice' | 'void' | 'door' | 'phone' | 'chairs'
+ *   motif        幾何封面圖樣：'calendar' | 'pages' | 'lattice' | 'void' | 'door' | 'phone' | 'chairs' | 'cards'
+ *   ogImage      作品頁專屬分享圖（可省略，1200×630），例如 '/works/<id>/og.jpg'；沒填用全站分享圖
  *   gallery      作品圖集（可省略）：[{ src: '/works/<id>/01.webp', alt: '圖片說明' }]，圖片放在 public/works/<id>/
  *   featured     是否顯示在首頁精選
  *   en           英文版（/en）文字：title、subtitle、summary、description、tags、chapters、closing
@@ -323,6 +324,38 @@ export const works = [
         },
       ],
       closing: 'They are waiting for you, between the pages.',
+    },
+    featured: false,
+  },
+  {
+    id: 'frame-shuffle',
+    code: 'MP-009',
+    title: '偶然成像',
+    subtitle: 'FRAME / SHUFFLE',
+    category: 'digital-product',
+    status: 'live',
+    releaseDate: '2026-12-05',
+    summary: '把畫面交給牌組。從十一套主題牌組、上千張卡裡抽出情境、關係、姿態與光影，組成能直接貼進生圖平台的中英文指令。',
+    description: [
+      '偶然成像是岔頁的視覺敘事抽卡工具。情境、關係、姿態、場景、鏡頭、光影⋯⋯每一類都是一副牌，抽出來的組合會變成一段可以直接複製到生圖平台的中英文指令。',
+      '依角色人數自動切換獨幕、雙幕與群像（最多六人）；可以先指定關係和種族，也能鎖住喜歡的卡、單張重抽。打開種族 AU，每位角色會再多抽一張種族卡；偶爾還會翻出藏在牌堆裡的隱藏卡。',
+      '十一套主題牌組從戀愛、日常、黑色電影到武俠與霓虹，總共超過一千張卡。免費使用，不用註冊，人物設定只存在自己的瀏覽器裡。',
+    ],
+    tags: ['抽卡', '生圖指令', '視覺敘事', 'AI 繪圖', '角色', '小工具', 'tool'],
+    linkKey: 'frameShuffle',
+    cover: null,
+    motif: 'cards',
+    ogImage: '/works/frame-shuffle/og.jpg',
+    en: {
+      title: 'Frame / Shuffle',
+      subtitle: 'Images by chance',
+      summary: 'Leave the frame to the deck. Draw situations, relationships, poses and light from eleven themed decks and over a thousand cards, and get a bilingual prompt ready to paste into any image generator.',
+      description: [
+        'Frame / Shuffle is a visual-storytelling card tool from Off-Page. Situation, relationship, pose, setting, camera, light — each is a deck of its own, and every draw becomes a Chinese–English prompt you can copy straight into an image generator.',
+        'It switches between solo, duet and ensemble scenes (up to six characters) by how many people you bring. Pin a relationship or species in advance, lock the cards you like, and redraw any single card. Turn on Species AU and each character draws one more card; now and then a hidden card turns up from the deck.',
+        'Eleven themed decks run from romance and everyday life to noir, wuxia and neon — more than a thousand cards in all. Free, no sign-up, and your character settings stay in your own browser.',
+      ],
+      tags: ['card draw', 'image prompts', 'visual storytelling', 'AI art', 'characters', 'tool'],
     },
     featured: false,
   },

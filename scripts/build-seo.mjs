@@ -258,8 +258,11 @@ function buildPages(lang) {
       const cat = getCategory(w.category)
       const source = works.find((x) => x.id === w.id)
       const route = `archive/${w.id}/`
+      const image = source.ogImage ? `${base}${source.ogImage.replace(/^\//, '')}` : ogImage
       return {
         route,
+        image,
+        imageAlt: source.ogImage ? name : undefined,
         title: `${w.code} ${w.title}${T.suffix}`,
         description: w.summary,
         lastmod: workDate(source),
@@ -276,7 +279,7 @@ function buildPages(lang) {
             genre: lang === 'en' ? cat.label : cat.labelZh,
             keywords: w.tags.join(', '),
             inLanguage,
-            image: ogImage,
+            image,
             creator: { '@id': orgId },
             publisher: { '@id': orgId },
           },
@@ -337,7 +340,7 @@ const pages = [...buildPages('zh'), ...buildPages('en')]
 
 const template = readFileSync(join(dist, 'index.html'), 'utf8')
 
-function seoBlock({ route = '', lang = 'zh', title, description, ogType = 'website', graph, noindex = false }) {
+function seoBlock({ route = '', lang = 'zh', title, description, ogType = 'website', graph, noindex = false, image = ogImage, imageAlt }) {
   const canonical = lurl(route, lang)
   const T = L[lang]
   const g = graph.map((n) => JSON.parse(JSON.stringify(n))) // 去掉 undefined 欄位
@@ -361,16 +364,16 @@ function seoBlock({ route = '', lang = 'zh', title, description, ogType = 'websi
     `<meta property="og:title" content="${esc(title)}" />`,
     `<meta property="og:description" content="${esc(description)}" />`,
     noindex ? '' : `<meta property="og:url" content="${canonical}" />`,
-    `<meta property="og:image" content="${ogImage}" />`,
+    `<meta property="og:image" content="${image}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="${esc(`${brand}｜${site.taglineEn}`)}" />`,
+    `<meta property="og:image:alt" content="${esc(imageAlt || `${brand}｜${site.taglineEn}`)}" />`,
     `<meta property="og:locale" content="${T.ogLocale}" />`,
     `<meta property="og:locale:alternate" content="${L[lang === 'en' ? 'zh' : 'en'].ogLocale}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(title)}" />`,
     `<meta name="twitter:description" content="${esc(description)}" />`,
-    `<meta name="twitter:image" content="${ogImage}" />`,
+    `<meta name="twitter:image" content="${image}" />`,
     g.length ? ld({ '@context': 'https://schema.org', '@graph': g }) : '',
   ]
     .filter(Boolean)

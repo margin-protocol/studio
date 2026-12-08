@@ -18,6 +18,9 @@ export const links = {
   seventhRegistry: 'https://margin-protocol.github.io/seventh-marriage-registry/',
   theUnfinishedLove: 'https://margin-protocol.github.io/the-unfinished-love/',
 
+  // 偶然成像 FRAME / SHUFFLE：岔頁的抽卡工具頁
+  frameShuffle: 'https://margin-protocol.github.io/Off-Page/frame.html',
+
   // 手機小工具介紹在岔頁的工具頁
   phoneWidget: 'https://margin-protocol.github.io/Off-Page/tools.html#tool-widget',
 

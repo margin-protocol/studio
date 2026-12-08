@@ -57,6 +57,7 @@ function GeneratedCover({ motif, code, large, label }) {
         {motif === 'void' && <Void />}
         {motif === 'phone' && <Phone />}
         {motif === 'chairs' && <Chairs />}
+        {motif === 'cards' && <Cards />}
         {(!motif || motif === 'door') && <Door />}
       </g>
 
@@ -190,6 +191,31 @@ function Chairs() {
       <line x1="108" y1="190" x2="292" y2="190" stroke="var(--mp-line)" strokeWidth="1" />
       <path d="M170 128 C 185 108, 196 140, 199 124" fill="none" stroke={stroke} strokeWidth="1" />
       <path d="M230 128 C 215 148, 206 112, 203 126" fill="none" stroke={stroke} strokeWidth="1" />
+    </>
+  )
+}
+
+/* 偶然成像：攤開的三張牌，中間那張翻開成一格取景框 */
+function Cards() {
+  const backs = [
+    { r: -14, x: 150 },
+    { r: 14, x: 250 },
+  ]
+  return (
+    <>
+      {backs.map((c, i) => (
+        <g key={i} transform={`rotate(${c.r} ${c.x} 190)`}>
+          <rect x={c.x - 34} y="62" width="68" height="104" rx="4" fill="var(--mp-card)" stroke={bronze} strokeWidth="0.9" />
+          <rect x={c.x - 26} y="70" width="52" height="88" rx="2" fill="none" stroke="var(--mp-line)" strokeWidth="1" />
+          <path d={`M${c.x} 98 l10 16 l-10 16 l-10 -16 z`} fill="none" stroke={bronze} strokeWidth="0.8" />
+        </g>
+      ))}
+      <rect x="164" y="50" width="72" height="112" rx="4" fill="var(--mp-card)" stroke={stroke} strokeWidth="1" />
+      {/* 取景框四角 */}
+      <path d="M176 70 v-8 h8 M216 62 h8 v8 M224 130 v8 h-8 M184 138 h-8 v-8" fill="none" stroke={fg} strokeOpacity="0.75" strokeWidth="0.9" />
+      <circle cx="200" cy="100" r="9" fill={stroke} fillOpacity="0.5" />
+      <line x1="176" y1="150" x2="224" y2="150" stroke="var(--mp-line)" strokeWidth="1" />
+      <line x1="60" y1="200" x2="340" y2="200" stroke={stroke} strokeOpacity="0.35" strokeWidth="0.6" strokeDasharray="1 5" />
     </>
   )
 }
