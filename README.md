@@ -45,6 +45,7 @@
 margin-protocol/
 ├─ index.html                 字體、防閃爍主題腳本（SEO 區塊打包後自動產生）
 ├─ scripts/build-seo.mjs      ★ 打包後產生各頁 HTML、結構化資料、sitemap.xml、llms.txt、404.html
+├─ design-system/             ★ 品牌設計系統：色彩、字級、14 個元件、規範（不會打包進官網）
 ├─ package.json
 ├─ vite.config.js
 ├─ .nvmrc                     Node 22
@@ -109,6 +110,8 @@ npm run preview    # 在本機預覽打包後的版本
 **更改外部網址**（例如 GitHub 帳號改名）：只改 `src/config/links.js`。
 
 **聯絡信箱**：`src/config/site.js` 的 `email`（目前為 marginprotocol.studio@gmail.com）。
+
+**設計系統**：規則寫在 `design-system/README.md`，數值都在 `design-system/tokens.json`。改完執行 `node design-system/build.mjs`，會重新產生 `tokens.css` 和樣本頁 `index.html`，並檢查八套配色的對比，沒過會停下來告訴你是哪一組。
 
 **Logo**：符號標誌是依品牌規範重繪的向量檔 `src/components/LogoMark.jsx`，夜間為象牙色、日間自動改為檔案黑。品牌規範原圖放在 `docs/brand/brand-sheet-v1.jpg`。favicon、App 圖示、社群分享圖在 `public/`。
 

@@ -1,0 +1,38 @@
+<!-- @dsCard group="表單" height=560 subtitle="輸入欄位：標籤永遠看得到，錯誤說怎麼改" -->
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Field</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;600;700&family=Noto+Serif+TC:wght@400;600;700&display=swap">
+<style>body{margin:0}.pad{padding:28px 24px}</style>
+</head>
+<body>
+<div class="mp pad">
+<form class="mp-form" style="max-width:560px" onsubmit="return false">
+  <div class="mp-field">
+    <label for="f-name">怎麼稱呼你</label>
+    <p class="mp-hint" id="f-name-h">會寫在信的開頭，可以用暱稱。</p>
+    <input class="mp-input" id="f-name" aria-describedby="f-name-h" autocomplete="nickname" placeholder="例如：阿緒">
+  </div>
+  <div class="mp-field">
+    <label for="f-mail">信箱</label>
+    <input class="mp-input" id="f-mail" type="email" inputmode="email" value="ahsu@" aria-invalid="true" aria-describedby="f-mail-e">
+    <p class="mp-err" id="f-mail-e"><i class="mp-i mp-i--alert mp-i--s" aria-hidden="true"></i><span>信箱少了後半段，像 name@example.com。</span></p>
+  </div>
+  <div class="mp-field">
+    <label for="f-kind">想要哪一種</label>
+    <div class="mp-select"><select class="mp-input" id="f-kind"><option>單篇故事</option><option>連載咒語</option><option>角色卡</option></select></div>
+  </div>
+  <div class="mp-field">
+    <div class="mp-fieldrow"><label for="f-note" style="font-weight:600;font-size:15px">想說的話</label><span class="mp-small mp-faint" id="f-note-n">還可以寫 200 字</span></div>
+    <textarea class="mp-input" id="f-note" maxlength="200" aria-describedby="f-note-n"></textarea>
+  </div>
+</form>
+</div>
+<script>
+document.getElementById('f-note').addEventListener('input',function(){document.getElementById('f-note-n').textContent='還可以寫 '+(200-this.value.length)+' 字'})
+</script>
+</body>
+</html>

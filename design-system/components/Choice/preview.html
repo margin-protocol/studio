@@ -1,0 +1,28 @@
+<!-- @dsCard group="表單" height=330 subtitle="勾選與開關：整行都能按，狀態不只靠顏色" -->
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Choice</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;600;700&family=Noto+Serif+TC:wght@400;600;700&display=swap">
+<style>body{margin:0}.pad{padding:28px 24px}</style>
+</head>
+<body>
+<div class="mp pad" style="display:grid;gap:8px 40px;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))">
+  <fieldset><legend class="mp-legend" style="margin-bottom:4px">告訴我們這位角色</legend>
+    <label class="mp-opt"><input type="checkbox" checked><span>是自己的角色</span></label>
+    <label class="mp-opt"><input type="checkbox"><span>是朋友的角色<small>要先取得親媽同意</small></span></label>
+    <label class="mp-opt"><input type="checkbox" disabled><span>真人（不接）</span></label>
+  </fieldset>
+  <fieldset><legend class="mp-legend" style="margin-bottom:4px">付款方式</legend>
+    <label class="mp-opt"><input type="radio" name="c-pay" checked><span>LINE Pay</span></label>
+    <label class="mp-opt"><input type="radio" name="c-pay"><span>轉帳</span></label>
+  </fieldset>
+  <fieldset><legend class="mp-legend" style="margin-bottom:4px">閱讀設定</legend>
+    <label class="mp-opt mp-opt--end"><span>減少動態</span><input type="checkbox" role="switch" checked></label>
+    <label class="mp-opt mp-opt--end"><span>自動翻頁</span><input type="checkbox" role="switch"></label>
+  </fieldset>
+</div>
+</body>
+</html>

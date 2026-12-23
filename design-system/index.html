@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="studio">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>MARGIN PROTOCOL 設計系統樣本</title>
+<!-- 由 build.mjs 產生，請改 tokens.json 和 components/，不要改這一頁 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;600;700&family=Noto+Serif+TC:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components/bundle.css">
+<style>
+body{margin:0}
+.ds{min-height:100vh}
+.ds-bar{position:sticky;top:0;z-index:10;padding:0 max(20px,env(safe-area-inset-left,0px));background:var(--mp-bg);border-bottom:1px solid var(--mp-line)}
+.ds-in{max-width:960px;margin:0 auto;padding:0 20px}
+.ds section{padding:48px 0 8px;scroll-margin-top:64px}
+.ds-box{margin-top:16px;border:1px solid var(--mp-line)}
+.pad{padding:28px 24px}
+</style>
+</head>
+<body>
+<script src="components/bundle.js"></script>
+<div class="mp ds">
+<header class="ds-bar"><div class="mp-seg" id="ds-themes" role="group" aria-label="換成哪個網站的配色">
+<button type="button" data-id="studio" aria-pressed="true">工作室官網・夜間</button>
+<button type="button" data-id="studio-day" aria-pressed="false">工作室官網・日間</button>
+<button type="button" data-id="offpage" aria-pressed="false">岔頁</button>
+<button type="button" data-id="unclassified" aria-pressed="false">NULL 無分類者</button>
+<button type="button" data-id="seventh" aria-pressed="false">第七婚籍管理處</button>
+<button type="button" data-id="unfinished" aria-pressed="false">愛的未完成式</button>
+<button type="button" data-id="lexnote" aria-pressed="false">LEXNOTE</button>
+<button type="button" data-id="qichuan" aria-pressed="false">棲川手機</button>
+</div></header>
+<main class="ds-in">
+<div style="padding:64px 0 24px"><h1 class="mp-display">元件<wbr>樣本</h1><p class="mp-body mp-muted">同一套規則，八個網站各自的長相。上面可以切換配色。</p></div>
+<section id="Heading"><div class="mp-head"><span class="mp-head__no" aria-hidden="true">01</span><h2 class="mp-h2">標題</h2><p class="mp-body mp-head__more">大編號帶段落，照語意換行。</p></div><div class="ds-box"><div class="mp" data-pad style="padding:28px 24px">
+  <div class="mp-head">
+    <span class="mp-head__no" aria-hidden="true">01</span>
+    <h2 class="mp-h2">在真正開始之前，<wbr>先讀幾頁。</h2>
+    <p class="mp-body mp-head__more">標題只在標點或意思斷開的地方換行。編號、標題大小、底下這條線，每一段都一樣。</p>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:24px 56px;padding-top:24px">
+    <figure><p class="mp-h3" style="width:188px;word-break:keep-all;text-wrap:wrap">每一件作品，<wbr>都有自己的入口。</p><figcaption class="mp-small mp-faint" style="margin-top:8px">要這樣：在逗號後面換行</figcaption></figure>
+    <figure><p class="mp-h3" style="width:188px;word-break:break-all;overflow-wrap:normal;text-wrap:wrap">每一件作品，都有自己的入口。</p><figcaption class="mp-small mp-faint" style="margin-top:8px">不要這樣：把「自己」切成兩半</figcaption></figure>
+  </div>
+</div></div></section>
+<section id="Button"><div class="mp-head"><span class="mp-head__no" aria-hidden="true">02</span><h2 class="mp-h2">按鈕</h2><p class="mp-body mp-head__more">一個畫面最多一顆實心的。</p></div><div class="ds-box"><div class="mp" style="padding:28px 24px;display:grid;gap:22px">
+  <div class="mp-btns">
+    <button class="mp-btn mp-btn--fill" type="button">打開檔案 <i class="mp-i mp-i--arrow" aria-hidden="true"></i></button>
+    <button class="mp-btn mp-btn--line" type="button">前往遊玩</button>
+    <button class="mp-btn" type="button">先看說明</button>
+    <button class="mp-btn mp-btn--text" type="button">之後再說</button>
+    <button class="mp-btn mp-btn--danger" type="button">刪除這封信</button>
+  </div>
+  <div class="mp-btns">
+    <button class="mp-btn mp-btn--line" type="button" id="btn-copy"><i class="mp-i mp-i--copy" aria-hidden="true"></i> 複製咒語</button>
+    <button class="mp-btn mp-btn--fill" type="button" aria-busy="true">送出中…</button>
+    <button class="mp-btn mp-btn--line" type="button"><i class="mp-i mp-i--check" aria-hidden="true"></i> 已複製</button>
+    <button class="mp-btn" type="button" disabled>還沒開放</button>
+  </div>
+  <p class="mp-small mp-faint">第二排依序是：可以試按、處理中、完成、不能按。</p>
+</div>
+<script>
+document.getElementById('btn-copy').addEventListener('click',function(){MP.busy(this,new Promise(function(r){setTimeout(r,700)}),{done:'已複製'})})
+</script></div></section>
+<section id="IconButton"><div class="mp-head"><span class="mp-head__no" aria-hidden="true">03</span><h2 class="mp-h2">圖示按鈕</h2><p class="mp-body mp-head__more">看起來 40px，按得到 44px。</p></div><div class="ds-box"><div class="mp" style="padding:28px 24px;padding-top:56px;display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+  <span class="mp-tipbox"><button class="mp-ib" type="button" aria-label="搜尋"><i class="mp-i mp-i--search" aria-hidden="true"></i></button><span class="mp-tip" aria-hidden="true">搜尋</span></span>
+  <span class="mp-tipbox"><button class="mp-ib mp-ib--line" type="button" aria-label="複製這一段"><i class="mp-i mp-i--copy" aria-hidden="true"></i></button><span class="mp-tip is-on" aria-hidden="true">複製這一段</span></span>
+  <span class="mp-tipbox"><button class="mp-ib" type="button" aria-label="加入收藏" aria-pressed="true"><i class="mp-i mp-i--book" aria-hidden="true"></i></button><span class="mp-tip" aria-hidden="true">已收藏</span></span>
+  <span class="mp-tipbox"><button class="mp-ib" type="button" aria-label="關閉"><i class="mp-i mp-i--close" aria-hidden="true"></i></button><span class="mp-tip" aria-hidden="true">關閉</span></span>
+  <button class="mp-ib" type="button" aria-label="還沒解鎖" disabled><i class="mp-i mp-i--lock" aria-hidden="true"></i></button>
+</div></div></section>
+<section id="Field"><div class="mp-head"><span class="mp-head__no" aria-hidden="true">04</span><h2 class="mp-h2">輸入欄位</h2><p class="mp-body mp-head__more">標籤永遠看得到，錯誤說怎麼改。</p></div><div class="ds-box"><div class="mp" data-pad style="padding:28px 24px">
+<form class="mp-form" style="max-width:560px" onsubmit="return false">
+  <div class="mp-field">
+    <label for="f-name">怎麼稱呼你</label>
+    <p class="mp-hint" id="f-name-h">會寫在信的開頭，可以用暱稱。</p>
+    <input class="mp-input" id="f-name" aria-describedby="f-name-h" autocomplete="nickname" placeholder="例如：阿緒">
+  </div>
+  <div class="mp-field">
+    <label for="f-mail">信箱</label>
+    <input class="mp-input" id="f-mail" type="email" inputmode="email" value="ahsu@" aria-invalid="true" aria-describedby="f-mail-e">
+    <p class="mp-err" id="f-mail-e"><i class="mp-i mp-i--alert mp-i--s" aria-hidden="true"></i><span>信箱少了後半段，像 name@example.com。</span></p>
+  </div>
+  <div class="mp-field">
+    <label for="f-kind">想要哪一種</label>
+    <div class="mp-select"><select class="mp-input" id="f-kind"><option>單篇故事</option><option>連載咒語</option><option>角色卡</option></select></div>
+  </div>
+  <div class="mp-field">
+    <div class="mp-fieldrow"><label for="f-note" style="font-weight:600;font-size:15px">想說的話</label><span class="mp-small mp-faint" id="f-note-n">還可以寫 200 字</span></div>
+    <textarea class="mp-input" id="f-note" maxlength="200" aria-describedby="f-note-n"></textarea>
+  </div>
+</form>
+</div>
+<script>
+document.getElementById('f-note').addEventListener('input',function(){document.getElementById('f-note-n').textContent='還可以寫 '+(200-this.value.length)+' 字'})
+</script></div></section>
+<section id="Choice"><div class="mp-head"><span class="mp-head__no" aria-hidden="true">05</span><h2 class="mp-h2">勾選與開關</h2><p class="mp-body mp-head__more">整行都能按，狀態不只靠顏色。</p></div><div class="ds-box"><div class="mp" style="padding:28px 24px;display:grid;gap:8px 40px;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))">
+  <fieldset><legend class="mp-legend" style="margin-bottom:4px">告訴我們這位角色</legend>
+    <label class="mp-opt"><input type="checkbox" checked><span>是自己的角色</span></label>
+    <label class="mp-opt"><input type="checkbox"><span>是朋友的角色<small>要先取得親媽同意</small></span></label>
+    <label class="mp-opt"><input type="checkbox" disabled><span>真人（不接）</span></label>
+  </fieldset>
+  <fieldset><legend class="mp-legend" style="margin-bottom:4px">付款方式</legend>
+    <label class="mp-opt"><input type="radio" name="c-pay" checked><span>LINE Pay</span></label>
+    <label class="mp-opt"><input type="radio" name="c-pay"><span>轉帳</span></label>
+  </fieldset>
+  <fieldset><legend class="mp-legend" style="margin-bottom:4px">閱讀設定</legend>
+    <label class="mp-opt mp-opt--end"><span>減少動態</span><input type="checkbox" role="switch" checked></label>
+    <label class="mp-opt mp-opt--end"><span>自動翻頁</span><input type="checkbox" role="switch"></label>
+  </fieldset>
+</div></div></section>
+<section id="Segmented"><div class="mp-head"><span class="mp-head__no" aria-hidden="true">06</span><h2 class="mp-h2">篩選</h2><p class="mp-body mp-head__more">選取的那格有底色、粗體和一條線。</p></div><div class="ds-box"><div class="mp" data-pad style="padding:28px 24px">
+  <div class="mp-seg" id="seg" role="group" aria-label="篩選作品">
+    <button type="button" aria-pressed="true">全部<i>9</i></button>
+    <button type="button" aria-pressed="false">數位產品<i>4</i></button>
+    <button type="button" aria-pressed="false">敘事<i>3</i></button>
+    <button type="button" aria-pressed="false">知識系統<i>1</i></button>
+    <button type="button" aria-pressed="false">實驗敘事<i>1</i></button>
+  </div>
+  <p class="mp-small mp-faint" style="margin-top:10px" role="status" id="seg-n">顯示 9 件作品</p>
+</div>
+<script>
+document.getElementById('seg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});document.getElementById('seg-n').textContent='顯示 '+b.querySelector('i').textContent+' 件作品'})
+</script></div></section>
+<section id="Card"><div class="mp-head"><span class="mp-head__no" aria-hidden="true">07</span><h2 class="mp-h2">卡片</h2><p class="mp-body mp-head__more">整張只有一個連結。</p></div><div class="ds-box"><div class="mp" data-pad style="padding:28px 24px">
+<ul class="mp-cards">
+  <li class="mp-card"><svg class="mp-card__art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="var(--mp-soft)"/><path d="M212 0V180" stroke="currentColor"/><path d="M236 40H296M236 56H280M236 72H290" stroke="currentColor"/><rect x="24" y="28" width="164" height="124" fill="var(--mp-raised)"/></svg>
+    <div class="mp-card__body"><p class="mp-label">MP-007</p><h3 class="mp-h3"><a class="mp-card__link" href="#card-1">愛的未完成式</a></h3><p class="mp-body mp-muted" style="font-size:15px;line-height:1.75">離婚協議書已經放在桌上，但還沒有人簽名。</p><p class="mp-small mp-faint mp-card__meta">敘事</p></div></li>
+  <li class="mp-card"><svg class="mp-card__art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="var(--mp-raised)"/><circle cx="160" cy="180" r="118" fill="var(--mp-soft)"/><circle cx="160" cy="180" r="78" fill="none" stroke="currentColor"/><path d="M160 20V102" stroke="currentColor"/></svg>
+    <div class="mp-card__body"><p class="mp-label">MP-009</p><h3 class="mp-h3"><a class="mp-card__link" href="#card-2">偶然成像</a></h3><p class="mp-body mp-muted" style="font-size:15px;line-height:1.75">把畫面交給牌組。</p><p class="mp-small mp-faint mp-card__meta">數位產品</p></div></li>
+</ul>
+</div></div></section>
+<section id="Rows"><div class="mp-head"><span class="mp-head__no" aria-hidden="true">08</span><h2 class="mp-h2">列表</h2><p class="mp-body mp-head__more">同一層超過六件，用線不用卡片。</p></div><div class="ds-box"><div class="mp" data-pad style="padding:28px 24px">
+  <div class="mp-head"><span class="mp-head__no" aria-hidden="true">02</span><h2 class="mp-h2">檔案目錄</h2></div>
+  <ul class="mp-rows">
+    <li><a class="mp-row" href="#r1"><span class="mp-row__no">005</span><span class="mp-h3">第七婚籍管理處</span><i class="mp-i mp-i--arrow" aria-hidden="true"></i><span class="mp-row__sub">冥府的婚籍管理處發現一份原契受損。</span></a></li>
+    <li><a class="mp-row" href="#r2"><span class="mp-row__no">004</span><span class="mp-h3">NULL 無分類者</span><i class="mp-i mp-i--arrow" aria-hidden="true"></i><span class="mp-row__sub">當所有人都能被預測，只有你無法被分類。</span></a></li>
+    <li><a class="mp-row" href="#r3"><span class="mp-row__no">008</span><span class="mp-h3">頁間居民</span><i class="mp-i mp-i--arrow" aria-hidden="true"></i><span class="mp-row__sub">故事之外，亦有生活。</span></a></li>
+  </ul>
+</div></div></section>
+<section id="Nav"><div class="mp-head"><span class="mp-head__no" aria-hidden="true">09</span><h2 class="mp-h2">導覽</h2><p class="mp-body mp-head__more">電腦一行，手機底部五格以內。</p></div><div class="ds-box"><div class="mp">
+  <nav class="mp-nav" aria-label="主要導覽"><a class="mp-nav__brand" href="#top">頁邊協定</a>
+    <div class="mp-nav__links"><a href="#n1" aria-current="page">作品檔案</a><a href="#n2">創作宣言</a><a href="#n3">關於</a><a href="#n4">聯絡</a></div></nav>
+  <div class="pad" style="padding-block:28px 24px">
+    <div style="max-width:390px;border:1px solid var(--mp-line)">
+      <div style="height:96px;padding:16px 20px" class="mp-small mp-faint">手機：拇指按得到的地方</div>
+      <nav class="mp-tabs" aria-label="手機導覽"><a href="#t1"><i class="mp-i mp-i--home" aria-hidden="true"></i>首頁</a><a href="#t2" aria-current="page"><i class="mp-i mp-i--book" aria-hidden="true"></i>圖鑑</a><a href="#t3"><i class="mp-i mp-i--mail" aria-hidden="true"></i>來信</a><a href="#t4"><i class="mp-i mp-i--user" aria-hidden="true"></i>我的</a></nav>
+    </div>
+  </div>
+</div></div></section>
+<section id="Dialog"><div class="mp-head"><span class="mp-head__no" aria-hidden="true">10</span><h2 class="mp-h2">對話框</h2><p class="mp-body mp-head__more">手機從底部出來，平板以上置中。</p></div><div class="ds-box"><div class="mp" style="padding:28px 24px;min-height:414px">
+  <button class="mp-btn mp-btn--line" type="button" id="dlg-open">打開對話框</button>
+  <p class="mp-small mp-faint" style="margin:12px 0 22px">打開後焦點會進到裡面，Esc 或點旁邊可以關，關掉會回到這顆按鈕。</p>
+  <div class="mp-dialog" style="display:flex;flex-direction:column;position:relative;margin:0;max-width:520px;border:1px solid var(--mp-edge)">
+    <div class="mp-dialog__top"><h2 class="mp-h3">要把這封信收回來嗎？</h2></div>
+    <div class="mp-dialog__body"><p class="mp-body mp-muted">對方還沒打開。收回後，這封信會回到草稿，內容不會不見。</p></div>
+    <div class="mp-dialog__foot"><button class="mp-btn" type="button" tabindex="-1">留著</button><button class="mp-btn mp-btn--fill" type="button" tabindex="-1">收回信件</button></div>
+  </div>
+  <dialog class="mp-dialog" id="dlg" aria-labelledby="dlg-t">
+    <div class="mp-dialog__top"><h2 class="mp-h3" id="dlg-t">要把這封信收回來嗎？</h2><button class="mp-ib" type="button" aria-label="關閉" data-mp-close><i class="mp-i mp-i--close" aria-hidden="true"></i></button></div>
+    <div class="mp-dialog__body"><p class="mp-body mp-muted">對方還沒打開。收回後，這封信會回到草稿，內容不會不見。</p></div>
+    <div class="mp-dialog__foot"><button class="mp-btn" type="button" data-mp-close autofocus>留著</button><button class="mp-btn mp-btn--fill" type="button" data-mp-close>收回信件</button></div>
+  </dialog>
+</div>
+<script>
+document.getElementById('dlg-open').addEventListener('click',function(){MP.dialog(document.getElementById('dlg'),{opener:this})})
+</script></div></section>
+<section id="Toast"><div class="mp-head"><span class="mp-head__no" aria-hidden="true">11</span><h2 class="mp-h2">短訊息</h2><p class="mp-body mp-head__more">一次一則，不擋路。</p></div><div class="ds-box"><div class="mp" style="padding:28px 24px;display:grid;gap:22px;min-height:194px;align-content:start">
+  <div class="mp-btns"><button class="mp-btn" type="button" id="t-a">收藏一張卡</button><button class="mp-btn" type="button" id="t-b">刪除一段</button></div>
+  <div style="display:grid;gap:12px;max-width:420px">
+    <div class="mp-toast"><i class="mp-i mp-i--check" aria-hidden="true"></i><span>收進收藏冊了</span></div>
+    <div class="mp-toast"><span>這一段刪掉了</span><button type="button">復原</button></div>
+  </div>
+</div>
+<script>
+document.getElementById('t-a').addEventListener('click',function(){MP.toast('收進收藏冊了',{icon:'check'})});
+document.getElementById('t-b').addEventListener('click',function(){MP.toast('這一段刪掉了',{action:'復原',onAction:function(){MP.toast('放回去了',{icon:'check'})}})});
+</script></div></section>
+<section id="Empty"><div class="mp-head"><span class="mp-head__no" aria-hidden="true">12</span><h2 class="mp-h2">空狀態</h2><p class="mp-body mp-head__more">說這裡會有什麼，給一個下一步。</p></div><div class="ds-box"><div class="mp" style="padding:28px 24px;display:grid;gap:24px 40px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))">
+  <div class="mp-empty"><span class="mp-empty__no" aria-hidden="true">00</span><h3 class="mp-h3">收藏冊還是空的</h3><p class="mp-body mp-muted">讀到喜歡的段落，按一下書籤就會收到這裡。</p><button class="mp-btn mp-btn--line" type="button">去翻咒語</button></div>
+  <div class="mp-empty"><span class="mp-empty__no" aria-hidden="true">?</span><h3 class="mp-h3">找不到「月亮郵局」</h3><p class="mp-body mp-muted">換個短一點的字試試，或是看看全部 99 則。</p><button class="mp-btn mp-btn--line" type="button">清除搜尋</button></div>
+</div></div></section>
+<section id="Loading"><div class="mp-head"><span class="mp-head__no" aria-hidden="true">13</span><h2 class="mp-h2">讀取中</h2><p class="mp-body mp-head__more">先留出版面，再放內容。</p></div><div class="ds-box"><div class="mp" style="padding:28px 24px;display:grid;gap:28px 40px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))">
+  <div aria-busy="true"><span class="mp-sr">讀取中</span><div class="mp-skel" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+  <div><p class="mp-ui" id="ld-t">正在整理檔案，第 3 份，共 8 份</p><div class="mp-bar" style="margin-top:12px" role="progressbar" aria-labelledby="ld-t" aria-valuemin="0" aria-valuemax="8" aria-valuenow="3"><i style="--v:37.5%"></i></div><p class="mp-small mp-faint" style="margin-top:12px">知道進度就說進度；不知道就只說正在做什麼。</p></div>
+</div></div></section>
+<section id="Reveal"><div class="mp-head"><span class="mp-head__no" aria-hidden="true">14</span><h2 class="mp-h2">揭曉</h2><p class="mp-body mp-head__more">點一下打開，再點一下直接看結果。</p></div><div class="ds-box"><div class="mp" style="padding:28px 24px;display:flex;flex-wrap:wrap;gap:18px 28px;align-items:flex-start">
+  <div style="display:grid;gap:10px;justify-items:start;width:210px"><button class="mp-reveal" type="button" id="rv" aria-label="打開這一頁"><span class="mp-reveal__door"></span><span class="mp-reveal__door"></span><span class="mp-reveal__in"><span class="mp-label">No.002</span><span class="mp-h3">草莓小湘</span><span class="mp-small mp-muted">第一次遇見</span></span></button>
+  <button class="mp-btn mp-btn--text" type="button" id="rv-again">再看一次</button></div>
+  <div style="width:210px"><div class="mp-reveal" data-open data-skip><span class="mp-reveal__door"></span><span class="mp-reveal__door"></span><span class="mp-reveal__in"><span class="mp-label">No.002</span><span class="mp-h3">草莓小湘</span><span class="mp-small mp-muted">第一次遇見</span></span></div><p class="mp-small mp-faint" style="padding:12px 8px">打開之後</p></div>
+  <span class="mp-sr" role="status" id="rv-say"></span>
+</div>
+<script>
+(function(){var b=document.getElementById('rv');MP.reveal(b,{onOpen:function(){document.getElementById('rv-say').textContent='遇見了：草莓小湘'}});
+document.getElementById('rv-again').addEventListener('click',function(){b.setAttribute('data-skip','');b.removeAttribute('data-open');void b.offsetWidth;b.removeAttribute('data-skip');setTimeout(function(){b.click()},120)});})()
+</script></div></section>
+</main>
+</div>
+<script>
+(function(){var bar=document.getElementById('ds-themes');function set(id){document.documentElement.dataset.theme=id;[].forEach.call(bar.children,function(b){b.setAttribute('aria-pressed',b.dataset.id===id)});MP.center(bar)}
+bar.addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(b.dataset.id)});if(location.hash.indexOf('#theme=')===0)set(location.hash.slice(7))})()
+</script>
+</body>
+</html>

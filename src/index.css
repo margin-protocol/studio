@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source not "../design-system"; /* 設計系統有自己的樣式，不算進官網 */
 
 /* ---------- 字體 ----------
  * 中文：全站思源宋體（Noto Serif TC）

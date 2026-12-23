@@ -1,0 +1,30 @@
+<!-- @dsCard group="回饋" height=470 subtitle="對話框：手機從底部出來，平板以上置中" -->
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dialog</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;600;700&family=Noto+Serif+TC:wght@400;600;700&display=swap">
+<style>body{margin:0}.pad{padding:28px 24px}</style>
+</head>
+<body>
+<div class="mp pad" style="min-height:414px">
+  <button class="mp-btn mp-btn--line" type="button" id="dlg-open">打開對話框</button>
+  <p class="mp-small mp-faint" style="margin:12px 0 22px">打開後焦點會進到裡面，Esc 或點旁邊可以關，關掉會回到這顆按鈕。</p>
+  <div class="mp-dialog" style="display:flex;flex-direction:column;position:relative;margin:0;max-width:520px;border:1px solid var(--mp-edge)">
+    <div class="mp-dialog__top"><h2 class="mp-h3">要把這封信收回來嗎？</h2></div>
+    <div class="mp-dialog__body"><p class="mp-body mp-muted">對方還沒打開。收回後，這封信會回到草稿，內容不會不見。</p></div>
+    <div class="mp-dialog__foot"><button class="mp-btn" type="button" tabindex="-1">留著</button><button class="mp-btn mp-btn--fill" type="button" tabindex="-1">收回信件</button></div>
+  </div>
+  <dialog class="mp-dialog" id="dlg" aria-labelledby="dlg-t">
+    <div class="mp-dialog__top"><h2 class="mp-h3" id="dlg-t">要把這封信收回來嗎？</h2><button class="mp-ib" type="button" aria-label="關閉" data-mp-close><i class="mp-i mp-i--close" aria-hidden="true"></i></button></div>
+    <div class="mp-dialog__body"><p class="mp-body mp-muted">對方還沒打開。收回後，這封信會回到草稿，內容不會不見。</p></div>
+    <div class="mp-dialog__foot"><button class="mp-btn" type="button" data-mp-close autofocus>留著</button><button class="mp-btn mp-btn--fill" type="button" data-mp-close>收回信件</button></div>
+  </dialog>
+</div>
+<script>
+document.getElementById('dlg-open').addEventListener('click',function(){MP.dialog(document.getElementById('dlg'),{opener:this})})
+</script>
+</body>
+</html>
