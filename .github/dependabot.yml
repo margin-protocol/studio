@@ -1,0 +1,27 @@
+# 每個月開一個 PR，把套件的小改版一起更新（大改版不會自動更新，要另外評估）。
+# PR 會先自動檢查，綠燈再合併；不想更新就直接關掉，不影響網站。
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7 # 剛發布的版本先放一星期，避開被動過手腳又很快下架的
+    open-pull-requests-limit: 2
+    groups:
+      packages:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 1
+    groups:
+      actions:
+        patterns: ["*"]
