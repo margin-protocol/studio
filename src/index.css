@@ -24,7 +24,7 @@
   --mp-fg: #1d1f26;
   --mp-muted: #4f4c4a;
   --mp-mist: #66577a;
-  --mp-bronze: #75685f;
+  --mp-bronze: #6a5e56; /* 檔案編號小字：在卡片底色上 4.65:1 */
   --mp-card: #e5ddd0;
   --mp-line: rgba(29, 31, 38, 0.14);
   --mp-glow: rgba(102, 87, 122, 0.12);
@@ -33,14 +33,14 @@
 }
 
 .dark {
-  /* 夜間（預設）：午夜檔案館 */
-  --mp-bg: #17191f;
-  --mp-fg: #f0eae0;
+  /* 夜間（預設）：午夜檔案館。Archive Black／Paper Ivory／Margin Lilac 為品牌固定色 */
+  --mp-bg: #19191f;
+  --mp-fg: #eae4da;
   --mp-muted: #b9b2a8;
   --mp-mist: #a99ab8;
-  --mp-bronze: #887b72;
+  --mp-bronze: #958980; /* 檔案編號小字：在卡片底色上 4.64:1 */
   --mp-card: #22222a;
-  --mp-line: rgba(240, 234, 224, 0.11);
+  --mp-line: rgba(234, 228, 218, 0.12);
   --mp-glow: rgba(169, 154, 184, 0.14);
   --mp-logo-main: #eae4da;
   color-scheme: dark;
@@ -54,6 +54,9 @@
   --color-bronze: var(--mp-bronze);
   --color-card: var(--mp-card);
   --color-line: var(--mp-line);
+
+  /* 整排導覽從 900px 起才放得下；平板直向沿用選單鈕（nav: 變體） */
+  --breakpoint-nav: 56.25rem;
 
   --font-serif: var(--mp-serif);
   --font-zh: var(--mp-zh);
@@ -85,13 +88,21 @@
   }
 
   :focus-visible {
-    outline: 1.5px solid var(--mp-mist);
+    outline: 2px solid var(--mp-mist);
     outline-offset: 3px;
     border-radius: 2px;
   }
 
   button {
     cursor: pointer;
+  }
+
+  /* 標題盡量兩行等長、內文不留一兩個字的孤行 */
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
 }
 
@@ -121,7 +132,7 @@
   /* 檔案編號與英文小標籤 */
   .file-code {
     font-family: var(--mp-mono);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
   }
@@ -132,6 +143,19 @@
     font-size: 0.8125rem;
     font-weight: 500;
     letter-spacing: 0.06em;
+  }
+
+  /* 觸控範圍：外觀大小不變，手指可點的高度補到 44px（文字連結、圓形圖示鈕用） */
+  .tap {
+    position: relative;
+  }
+  .tap::after {
+    content: "";
+    position: absolute;
+    inset-inline: min(0px, (100% - 44px) / 2);
+    top: 50%;
+    height: max(100%, 44px);
+    transform: translateY(-50%);
   }
 
   /* 小字一律稍粗，在深色背景上比較清楚 */

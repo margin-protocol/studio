@@ -51,7 +51,7 @@ export default function Laboratory() {
                           href={url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="ui-zh mt-5 inline-flex items-center gap-1.5 text-mist hover:text-fg"
+                          className="tap ui-zh mt-5 inline-flex items-center gap-1.5 text-mist hover:text-fg"
                         >
                           {t.lab.viewPrototype} <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
                           <span className="sr-only">{t.newWindow}</span>

@@ -14,10 +14,10 @@ export default function NotFound() {
         <h1 className="mt-6 font-serif text-6xl tracking-wide">NULL</h1>
         <p className="zh-title mt-4 text-lg text-muted">{t.notFound.body}</p>
         <div className="mt-10 flex flex-wrap justify-center gap-4">
-          <Link to={lp('/')} className="ui-zh inline-flex items-center gap-2 border border-line px-4 py-2 text-muted hover:border-mist hover:text-fg">
+          <Link to={lp('/')} className="ui-zh inline-flex min-h-11 items-center gap-2 border border-line px-4 py-2 text-muted hover:border-mist hover:text-fg">
             <ArrowLeft size={14} strokeWidth={1.5} aria-hidden="true" /> {t.notFound.home}
           </Link>
-          <Link to={lp('/archive')} className="ui-zh border border-line px-4 py-2 text-muted hover:border-mist hover:text-fg">
+          <Link to={lp('/archive')} className="ui-zh inline-flex min-h-11 items-center border border-line px-4 py-2 text-muted hover:border-mist hover:text-fg">
             {t.notFound.archive}
           </Link>
         </div>

@@ -8,7 +8,7 @@ export default function PageHeading({ code, title, titleZh, children }) {
       <div className="relative mx-auto max-w-6xl px-5 pb-12 pt-16 sm:px-8 sm:pt-24">
         <p className="file-code text-bronze">{code}</p>
         <h1 className="mt-4 flex flex-wrap items-baseline gap-x-5 gap-y-2">
-          <span className="font-serif text-5xl leading-none tracking-[0.06em] sm:text-7xl">{title}</span>
+          <span className="font-serif text-[clamp(2.25rem,12vw,3rem)] leading-none tracking-[0.06em] sm:text-7xl">{title}</span>
           <span className={isEn ? 'font-serif text-2xl italic text-muted sm:text-3xl' : 'zh-title text-xl text-muted sm:text-2xl'}>
             {titleZh}
           </span>

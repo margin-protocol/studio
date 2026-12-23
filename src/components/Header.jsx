@@ -18,7 +18,7 @@ function ThemeToggle() {
       onClick={toggle}
       aria-label={isDark ? t.header.toLight : t.header.toDark}
       title={isDark ? t.header.lightTitle : t.header.darkTitle}
-      className="grid h-9 w-9 place-items-center rounded-full border border-line text-muted transition-colors hover:border-mist hover:text-fg"
+      className="tap grid h-9 w-9 place-items-center rounded-full border border-line text-muted transition-colors hover:border-mist hover:text-fg"
     >
       {isDark ? <Sun size={16} strokeWidth={1.5} /> : <Moon size={16} strokeWidth={1.5} />}
     </button>
@@ -44,15 +44,15 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-bg/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
-        <Link to={lp('/')} className="group flex items-center gap-3" aria-label={t.header.home}>
+        <Link to={lp('/')} className="group flex h-full items-center gap-2 min-[360px]:gap-3" aria-label={t.header.home}>
           <LogoMark className="h-8 w-auto transition-transform duration-500 group-hover:-translate-y-0.5" />
-          <span className="font-serif text-lg tracking-[0.12em] text-fg sm:text-xl">
+          <span className="whitespace-nowrap font-serif text-[clamp(0.875rem,7vw-0.55rem,1.125rem)] tracking-[0.12em] text-fg sm:text-xl">
             MARGIN PROTOCOL<span className="text-mist">.</span>
           </span>
-          <span lang="zh-Hant-TW" className="hidden text-xs tracking-[0.2em] text-muted sm:inline">頁邊協定</span>
+          <span lang="zh-Hant-TW" className="hidden text-xs tracking-[0.2em] text-muted sm:inline nav:hidden lg:inline">頁邊協定</span>
         </Link>
 
-        <nav aria-label={t.header.mainNav} className="hidden md:block">
+        <nav aria-label={t.header.mainNav} className="hidden nav:block">
           <ul className="flex items-center gap-1">
             {navItems.slice(1).map((item) => (
               <li key={item.to}>
@@ -66,7 +66,8 @@ export default function Header() {
                 >
                   {({ isActive }) => (
                     <>
-                      <span className="file-code mr-1.5 text-bronze">{item.code}</span>
+                      {/* 900～1023px 放不下編號，從 1024px 起才顯示 */}
+                      <span className="file-code mr-1.5 hidden text-bronze lg:inline">{item.code}</span>
                       <span className="file-code">{item.label}</span>
                       <span
                         className={`absolute inset-x-3 -bottom-px h-px bg-mist transition-transform duration-300 origin-left ${
@@ -82,14 +83,14 @@ export default function Header() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
-          <div className="hidden md:block">
+        <div className="flex items-center gap-2.5 nav:gap-2">
+          <div className="hidden nav:block">
             <LangToggle />
           </div>
           <ThemeToggle />
           <button
             type="button"
-            className="grid h-9 w-9 place-items-center rounded-full border border-line text-muted hover:text-fg md:hidden"
+            className="tap grid h-9 w-9 place-items-center rounded-full border border-line text-muted hover:text-fg nav:hidden"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="mobile-nav"
@@ -109,7 +110,7 @@ export default function Header() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-line md:hidden"
+            className="overflow-hidden border-t border-line nav:hidden"
           >
             <ul className="mx-auto max-w-6xl px-5 py-4">
               {navItems.map((item) => (

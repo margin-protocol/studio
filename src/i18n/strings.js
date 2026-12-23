@@ -10,7 +10,7 @@ export const strings = {
   zh: {
     skipToContent: '跳到主要內容',
     header: {
-      home: 'MARGIN PROTOCOL. 回到首頁',
+      home: 'MARGIN PROTOCOL. 頁邊協定，回到首頁',
       mainNav: '主選單',
       mobileNav: '手機選單',
       openMenu: '開啟選單',
@@ -125,7 +125,7 @@ export const strings = {
   en: {
     skipToContent: 'Skip to main content',
     header: {
-      home: 'MARGIN PROTOCOL. — back to the entrance',
+      home: 'MARGIN PROTOCOL. 頁邊協定 — back to the entrance',
       mainNav: 'Main navigation',
       mobileNav: 'Mobile navigation',
       openMenu: 'Open menu',

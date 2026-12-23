@@ -58,6 +58,7 @@ function GeneratedCover({ motif, code, large, label }) {
         {motif === 'phone' && <Phone />}
         {motif === 'chairs' && <Chairs />}
         {motif === 'cards' && <Cards />}
+        {motif === 'spread' && <Spread />}
         {(!motif || motif === 'door') && <Door />}
       </g>
 
@@ -216,6 +217,35 @@ function Cards() {
       <circle cx="200" cy="100" r="9" fill={stroke} fillOpacity="0.5" />
       <line x1="176" y1="150" x2="224" y2="150" stroke="var(--mp-line)" strokeWidth="1" />
       <line x1="60" y1="200" x2="340" y2="200" stroke={stroke} strokeOpacity="0.35" strokeWidth="0.6" strokeDasharray="1 5" />
+    </>
+  )
+}
+
+/* 頁間居民：左右兩頁之間的格位，住進來的居民會亮起 */
+function Spread() {
+  const arrived = new Set([1, 4, 9, 11])
+  return (
+    <>
+      <rect x="108" y="56" width="88" height="148" fill="none" stroke={bronze} strokeWidth="0.9" />
+      <rect x="204" y="56" width="88" height="148" fill="none" stroke={bronze} strokeWidth="0.9" />
+      <line x1="200" y1="44" x2="200" y2="216" stroke={fg} strokeOpacity="0.45" strokeWidth="0.8" />
+      {Array.from({ length: 12 }, (_, i) => {
+        const on = arrived.has(i)
+        return (
+          <ellipse
+            key={i}
+            cx={(i < 6 ? 133 : 229) + (i % 2) * 38}
+            cy={84 + Math.floor((i % 6) / 2) * 46}
+            rx="10"
+            ry="13"
+            fill={on ? stroke : 'none'}
+            fillOpacity={on ? 0.5 : 0}
+            stroke={on ? stroke : bronze}
+            strokeOpacity={on ? 1 : 0.7}
+            strokeWidth="0.9"
+          />
+        )
+      })}
     </>
   )
 }

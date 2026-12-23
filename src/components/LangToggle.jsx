@@ -23,9 +23,9 @@ export default function LangToggle() {
       to={to}
       onClick={() => saveLang(other)}
       hrefLang={other === 'en' ? 'en' : 'zh-Hant-TW'}
-      aria-label={t.header.switchLang}
+      aria-label={`中／EN，${t.header.switchLang}`}
       title={t.header.switchLang}
-      className="group inline-flex h-9 items-center gap-1 rounded-full border border-line px-3 text-muted transition-colors hover:border-mist"
+      className="tap group inline-flex h-9 items-center gap-1 rounded-full border border-line px-3 text-muted transition-colors hover:border-mist"
     >
       {part('zh', <span className="ui-zh text-xs">中</span>, 'zh-Hant-TW')}
       <span aria-hidden="true" className="text-line">／</span>

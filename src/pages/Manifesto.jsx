@@ -6,6 +6,9 @@ import { site } from '../config/site.js'
 import { usePageMeta } from '../hooks/usePageMeta.js'
 import { useI18n } from '../i18n/useI18n.js'
 
+/** 標題裡的「|」是可以換行的地方，換行才不會把詞切成兩半 */
+const softBreak = (text) => text.split('|').map((part, i) => <span key={part}>{i > 0 && <wbr />}{part}</span>)
+
 const articles = [
   {
     no: 'I',
@@ -35,7 +38,7 @@ const articles = [
   },
   {
     no: 'III',
-    title: '角色與世界可以透過互動持續生長',
+    title: '角色與世界可以|透過互動持續生長',
     en: 'Characters and worlds keep growing through interaction.',
     body: [
       '完稿不是終點。角色在被提問的時候長出新的回答，世界在被探索的時候顯露新的邊界。',
@@ -48,7 +51,7 @@ const articles = [
   },
   {
     no: 'IV',
-    title: '每個數位作品都能承載情感與故事',
+    title: '每個數位作品|都能承載情感與故事',
     en: 'Every digital work can carry feeling and story.',
     body: [
       '即使是一個提醒工具、一座知識庫，也可以有它的溫度與來歷。',
@@ -100,9 +103,9 @@ export default function Manifesto() {
               <article className="grid gap-6 sm:grid-cols-[5rem_1fr]">
                 <p className="font-serif text-5xl leading-none text-mist" aria-hidden="true">{a.no}</p>
                 <div>
-                  <h2 className={isEn ? 'font-serif text-3xl tracking-wide' : 'zh-title text-2xl'}>
+                  <h2 className={isEn ? 'font-serif text-3xl tracking-wide' : 'zh-title text-2xl break-keep'}>
                     <span className="sr-only">{t.manifesto.article(a.no)}</span>
-                    {isEn ? a.en : a.title}
+                    {isEn ? a.en : softBreak(a.title)}
                   </h2>
                   {!isEn && <p className="mt-1 font-serif text-lg italic text-muted" lang="en">{a.en}</p>}
                   <div className="prose-mp mt-6 leading-loose text-muted">

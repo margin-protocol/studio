@@ -35,7 +35,7 @@ export default function WorkCard({ work: source, headingLevel = 'h3' }) {
           <Heading className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <Link
               to={lp(`/archive/${work.id}`)}
-              className="shrink-0 font-serif text-2xl tracking-wide after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
+              className="shrink-0 font-serif text-2xl tracking-wide after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-mist"
             >
               {work.title}
             </Link>

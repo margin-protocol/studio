@@ -42,13 +42,13 @@ export default function Home() {
 
             <h1 id="hero-title" className="mt-6">
               <motion.span
-                className="block font-serif text-[clamp(3.2rem,11vw,7.5rem)] font-medium leading-[0.9] tracking-[0.04em]"
+                className="block font-serif text-[clamp(2.75rem,14.5vw,3.2rem)] sm:text-[clamp(3.2rem,11vw,7.5rem)] font-medium leading-[0.9] tracking-[0.04em]"
                 {...rise(0.25)}
               >
                 MARGIN
               </motion.span>
               <motion.span
-                className="block font-serif text-[clamp(3.2rem,11vw,7.5rem)] font-medium leading-[0.9] tracking-[0.04em]"
+                className="block font-serif text-[clamp(2.75rem,14.5vw,3.2rem)] sm:text-[clamp(3.2rem,11vw,7.5rem)] font-medium leading-[0.9] tracking-[0.04em]"
                 {...rise(0.4)}
               >
                 PROTOCOL<span className="text-mist">.</span>
@@ -74,7 +74,7 @@ export default function Home() {
                 <span className="file-code">ENTER ARCHIVE</span>
                 <ArrowRight size={16} strokeWidth={1.5} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </Link>
-              <Link to={lp('/manifesto')} className="ui-zh border-b border-line pb-1 text-muted transition-colors hover:border-mist hover:text-fg">
+              <Link to={lp('/manifesto')} className="tap ui-zh border-b border-line pb-1 text-muted transition-colors hover:border-mist hover:text-fg">
                 {t.home.readManifesto}
               </Link>
             </motion.div>
@@ -102,11 +102,12 @@ export default function Home() {
             <p className="file-code text-bronze">SELECTED FILES</p>
             <h2 id="featured-title" className="zh-title mt-2 text-3xl">{t.home.selected}</h2>
           </div>
-          <Link to={lp('/archive')} className="ui-zh inline-flex items-center gap-2 text-muted hover:text-fg">
+          <Link to={lp('/archive')} className="tap ui-zh inline-flex items-center gap-2 text-muted hover:text-fg">
             {t.home.viewAll} <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />
           </Link>
         </div>
-        <ul className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        {/* 件數不是 3 的倍數時排兩欄，最後一列才不會只剩一件 */}
+        <ul className={`mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 ${featured.length % 3 === 0 ? 'lg:grid-cols-3' : ''}`}>
           {featured.map((work, i) => (
             <motion.li key={work.id} {...reveal} transition={{ ...reveal.transition, delay: i * 0.1 }}>
               <WorkCard work={work} />
@@ -131,7 +132,7 @@ export default function Home() {
             {t.home.aboutBody.map((p) => (
               <p key={p}>{p}</p>
             ))}
-            <Link to={lp('/manifesto')} className="file-code mt-6 inline-flex items-center gap-2 text-mist hover:text-fg">
+            <Link to={lp('/manifesto')} className="tap file-code mt-6 inline-flex items-center gap-2 text-mist hover:text-fg">
               03 MANIFESTO <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />
             </Link>
           </div>

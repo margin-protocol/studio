@@ -18,7 +18,7 @@
  *   playKey      遊玩連結代號（可省略），有填才會顯示「前往遊玩」
  *   cover        封面圖片路徑，例如 '/covers/little-days.webp'（放在 public/covers/）
  *                填 null 時使用程式產生的幾何封面
- *   motif        幾何封面圖樣：'calendar' | 'pages' | 'lattice' | 'void' | 'door' | 'phone' | 'chairs' | 'cards'
+ *   motif        幾何封面圖樣：'calendar' | 'pages' | 'lattice' | 'void' | 'door' | 'phone' | 'chairs' | 'cards' | 'spread'
  *   ogImage      作品頁專屬分享圖（可省略，1200×630），例如 '/works/<id>/og.jpg'；沒填用全站分享圖
  *   gallery      作品圖集（可省略）：[{ src: '/works/<id>/01.webp', alt: '圖片說明' }]，圖片放在 public/works/<id>/
  *   featured     是否顯示在首頁精選
@@ -252,7 +252,7 @@ export const works = [
     linkKey: 'betweenThePages',
     playKey: 'playBetweenThePages',
     cover: null,
-    motif: 'door',
+    motif: 'spread',
     chapters: [
       {
         title: '孵蛋・收集',
