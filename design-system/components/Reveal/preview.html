@@ -1,0 +1,23 @@
+<!-- @dsCard group="儀式" height=430 subtitle="揭曉：點一下打開，再點一下直接看結果" -->
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Reveal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;600;700&family=Noto+Serif+TC:wght@400;600;700&display=swap">
+<style>body{margin:0}.pad{padding:28px 24px}</style>
+</head>
+<body>
+<div class="mp pad" style="display:flex;flex-wrap:wrap;gap:18px 28px;align-items:flex-start">
+  <div style="display:grid;gap:10px;justify-items:start;width:210px"><button class="mp-reveal" type="button" id="rv" aria-label="打開這一頁"><span class="mp-reveal__door"></span><span class="mp-reveal__door"></span><span class="mp-reveal__in"><span class="mp-label">No.002</span><span class="mp-h3">草莓小湘</span><span class="mp-small mp-muted">第一次遇見</span></span></button>
+  <button class="mp-btn mp-btn--text" type="button" id="rv-again">再看一次</button></div>
+  <div style="width:210px"><div class="mp-reveal" data-open data-skip><span class="mp-reveal__door"></span><span class="mp-reveal__door"></span><span class="mp-reveal__in"><span class="mp-label">No.002</span><span class="mp-h3">草莓小湘</span><span class="mp-small mp-muted">第一次遇見</span></span></div><p class="mp-small mp-faint" style="padding:12px 8px">打開之後</p></div>
+  <span class="mp-sr" role="status" id="rv-say"></span>
+</div>
+<script>
+(function(){var b=document.getElementById('rv');MP.reveal(b,{onOpen:function(){document.getElementById('rv-say').textContent='遇見了：草莓小湘'}});
+document.getElementById('rv-again').addEventListener('click',function(){b.setAttribute('data-skip','');b.removeAttribute('data-open');void b.offsetWidth;b.removeAttribute('data-skip');setTimeout(function(){b.click()},120)});})()
+</script>
+</body>
+</html>

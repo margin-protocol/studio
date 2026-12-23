@@ -22,10 +22,10 @@ export default function Footer() {
         </div>
 
         <nav aria-label={t.footerNav}>
-          <ul className="grid grid-cols-2 gap-x-6 gap-y-2">
+          <ul className="-my-2.5 grid grid-cols-2 gap-x-6">
             {navItems.map((item) => (
               <li key={item.to}>
-                <Link to={lp(item.to)} className="group inline-flex items-baseline gap-2 text-muted hover:text-fg">
+                <Link to={lp(item.to)} className="group flex min-h-11 items-center gap-2 text-muted hover:text-fg">
                   <span className="file-code text-bronze">{item.code}</span>
                   <span className="text-sm">{isEn ? item.labelEn : item.labelZh}</span>
                 </Link>

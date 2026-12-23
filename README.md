@@ -27,7 +27,7 @@
 
 | 元素 | 做法 |
 |---|---|
-| 氛圍 | 午夜檔案館。深墨底 `#17191F`、米白字 `#F0EAE0`，霧紫 `#A99AB8` 只用在關鍵處（句點、目前所在頁、狀態點），灰銅 `#887B72` 用在檔案編號與細線 |
+| 氛圍 | 午夜檔案館。Archive Black `#19191F`、Paper Ivory `#EAE4DA`，Margin Lilac `#A99AB8` 只用在關鍵處（句點、目前所在頁、狀態點），灰銅 `#958980`（日間 `#6A5E56`）用在檔案編號與細線，小字對比都在 4.5:1 以上 |
 | 品牌標題 | `MARGIN / PROTOCOL.` 兩行大型 Serif（Cormorant Garamond），句點以霧紫標記，逐行上浮進場 |
 | 中文 | 全站中文一律使用思源宋體（Noto Serif TC）；英文小字用 Inter，英文標題用 Cormorant Garamond |
 | 標語 | 左側一條霧紫細線，英文斜體 Serif、中文宋體，像書頁邊的註記 |
@@ -45,6 +45,7 @@
 margin-protocol/
 ├─ index.html                 字體、防閃爍主題腳本（SEO 區塊打包後自動產生）
 ├─ scripts/build-seo.mjs      ★ 打包後產生各頁 HTML、結構化資料、sitemap.xml、llms.txt、404.html
+├─ design-system/             ★ 品牌設計系統：色彩、字級、14 個元件、規範（不會打包進官網）
 ├─ package.json
 ├─ vite.config.js
 ├─ .nvmrc                     Node 22
@@ -109,6 +110,8 @@ npm run preview    # 在本機預覽打包後的版本
 **更改外部網址**（例如 GitHub 帳號改名）：只改 `src/config/links.js`。
 
 **聯絡信箱**：`src/config/site.js` 的 `email`（目前為 marginprotocol.studio@gmail.com）。
+
+**設計系統**：規則寫在 `design-system/README.md`，數值都在 `design-system/tokens.json`。改完執行 `node design-system/build.mjs`，會重新產生 `tokens.css` 和樣本頁 `index.html`，並檢查八套配色的對比，沒過會停下來告訴你是哪一組。
 
 **Logo**：符號標誌是依品牌規範重繪的向量檔 `src/components/LogoMark.jsx`，夜間為象牙色、日間自動改為檔案黑。品牌規範原圖放在 `docs/brand/brand-sheet-v1.jpg`。favicon、App 圖示、社群分享圖在 `public/`。
 

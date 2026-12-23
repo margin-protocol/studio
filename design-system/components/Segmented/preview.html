@@ -1,0 +1,26 @@
+<!-- @dsCard group="瀏覽" height=150 subtitle="篩選：選取的那格有底色、粗體和一條線" -->
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Segmented</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;600;700&family=Noto+Serif+TC:wght@400;600;700&display=swap">
+<style>body{margin:0}.pad{padding:28px 24px}</style>
+</head>
+<body>
+<div class="mp pad">
+  <div class="mp-seg" id="seg" role="group" aria-label="篩選作品">
+    <button type="button" aria-pressed="true">全部<i>9</i></button>
+    <button type="button" aria-pressed="false">數位產品<i>4</i></button>
+    <button type="button" aria-pressed="false">敘事<i>3</i></button>
+    <button type="button" aria-pressed="false">知識系統<i>1</i></button>
+    <button type="button" aria-pressed="false">實驗敘事<i>1</i></button>
+  </div>
+  <p class="mp-small mp-faint" style="margin-top:10px" role="status" id="seg-n">顯示 9 件作品</p>
+</div>
+<script>
+document.getElementById('seg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});document.getElementById('seg-n').textContent='顯示 '+b.querySelector('i').textContent+' 件作品'})
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!-- @dsCard group="回饋" height=250 subtitle="短訊息：一次一則，不擋路" -->
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Toast</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;600;700&family=Noto+Serif+TC:wght@400;600;700&display=swap">
+<style>body{margin:0}.pad{padding:28px 24px}</style>
+</head>
+<body>
+<div class="mp pad" style="display:grid;gap:22px;min-height:194px;align-content:start">
+  <div class="mp-btns"><button class="mp-btn" type="button" id="t-a">收藏一張卡</button><button class="mp-btn" type="button" id="t-b">刪除一段</button></div>
+  <div style="display:grid;gap:12px;max-width:420px">
+    <div class="mp-toast"><i class="mp-i mp-i--check" aria-hidden="true"></i><span>收進收藏冊了</span></div>
+    <div class="mp-toast"><span>這一段刪掉了</span><button type="button">復原</button></div>
+  </div>
+</div>
+<script>
+document.getElementById('t-a').addEventListener('click',function(){MP.toast('收進收藏冊了',{icon:'check'})});
+document.getElementById('t-b').addEventListener('click',function(){MP.toast('這一段刪掉了',{action:'復原',onAction:function(){MP.toast('放回去了',{icon:'check'})}})});
+</script>
+</body>
+</html>

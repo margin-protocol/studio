@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="70 30 420 765" fill="none">
+<title>MARGIN PROTOCOL</title>
+<defs>
+<linearGradient id="main" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#22222A"/><stop offset="100%" stop-color="#22222A" stop-opacity="0.86"/></linearGradient>
+<linearGradient id="side" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#A99AB8" stop-opacity="0.5"/><stop offset="100%" stop-color="#A99AB8" stop-opacity="0.92"/></linearGradient>
+<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#A99AB8" stop-opacity="0"/><stop offset="100%" stop-color="#A99AB8" stop-opacity="0.55"/></linearGradient>
+</defs>
+<polygon points="262,320 335,282 335,730 262,705" fill="url(#shade)"/>
+<polygon points="335,276 472,200 472,780 335,730" fill="url(#side)" stroke="#D6CDE0" stroke-opacity="0.55" stroke-width="2"/>
+<polygon points="85,175 335,45 335,282 262,320 262,705 85,770" fill="url(#main)"/>
+</svg>

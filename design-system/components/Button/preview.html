@@ -1,0 +1,32 @@
+<!-- @dsCard group="動作" height=250 subtitle="按鈕：一個畫面最多一顆實心的" -->
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Button</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;600;700&family=Noto+Serif+TC:wght@400;600;700&display=swap">
+<style>body{margin:0}.pad{padding:28px 24px}</style>
+</head>
+<body>
+<div class="mp pad" style="display:grid;gap:22px">
+  <div class="mp-btns">
+    <button class="mp-btn mp-btn--fill" type="button">打開檔案 <i class="mp-i mp-i--arrow" aria-hidden="true"></i></button>
+    <button class="mp-btn mp-btn--line" type="button">前往遊玩</button>
+    <button class="mp-btn" type="button">先看說明</button>
+    <button class="mp-btn mp-btn--text" type="button">之後再說</button>
+    <button class="mp-btn mp-btn--danger" type="button">刪除這封信</button>
+  </div>
+  <div class="mp-btns">
+    <button class="mp-btn mp-btn--line" type="button" id="btn-copy"><i class="mp-i mp-i--copy" aria-hidden="true"></i> 複製咒語</button>
+    <button class="mp-btn mp-btn--fill" type="button" aria-busy="true">送出中…</button>
+    <button class="mp-btn mp-btn--line" type="button"><i class="mp-i mp-i--check" aria-hidden="true"></i> 已複製</button>
+    <button class="mp-btn" type="button" disabled>還沒開放</button>
+  </div>
+  <p class="mp-small mp-faint">第二排依序是：可以試按、處理中、完成、不能按。</p>
+</div>
+<script>
+document.getElementById('btn-copy').addEventListener('click',function(){MP.busy(this,new Promise(function(r){setTimeout(r,700)}),{done:'已複製'})})
+</script>
+</body>
+</html>

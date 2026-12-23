@@ -62,7 +62,7 @@ export default function Archive() {
         <p>{t.archive.intro}</p>
       </PageHeading>
 
-      <section aria-label={t.archive.filters} className="sticky top-16 z-30 border-b border-line bg-bg/85 backdrop-blur-md">
+      <section aria-label={t.archive.filters} className="z-30 border-b border-line bg-bg/85 backdrop-blur-md md:sticky md:top-16">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-4 sm:px-8 md:flex-row md:items-center md:justify-between">
           <div role="group" aria-label={t.archive.categories} className="flex flex-wrap gap-2">
             {filters.map((f) => {
@@ -73,7 +73,7 @@ export default function Archive() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => update('cat', f.id)}
-                  className={`ui-zh border px-3 py-1.5 transition-colors ${
+                  className={`ui-zh min-h-11 border px-3.5 py-1.5 transition-colors md:min-h-0 md:px-3 ${
                     active ? 'border-mist bg-mist text-bg' : 'border-line text-muted hover:border-mist/60 hover:text-fg'
                   }`}
                 >
@@ -93,14 +93,14 @@ export default function Archive() {
               onChange={(e) => update('q', e.target.value)}
               placeholder={t.archive.placeholder}
               autoComplete="off"
-              className="w-full border border-line bg-card/60 py-2 pl-9 pr-9 text-sm text-fg placeholder:text-muted/70 focus:border-mist focus:outline-none"
+              className="min-h-11 w-full border border-line bg-card/60 py-2 pl-9 pr-9 text-base text-fg placeholder:text-muted focus:border-mist focus:outline-none focus-visible:ring-1 focus-visible:ring-mist md:min-h-0 md:text-sm"
             />
             {q && (
               <button
                 type="button"
                 onClick={() => update('q', '')}
                 aria-label={t.archive.clearSearch}
-                className="absolute right-2 top-1/2 grid h-6 w-6 -translate-y-1/2 place-items-center text-muted hover:text-fg"
+                className="absolute right-0 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center text-muted hover:text-fg md:h-9 md:w-9"
               >
                 <X size={14} strokeWidth={1.5} />
               </button>
@@ -138,7 +138,7 @@ export default function Archive() {
             <button
               type="button"
               onClick={() => setParams(new URLSearchParams(), { replace: true })}
-              className="ui-zh mt-6 border border-line px-4 py-2 text-muted hover:border-mist hover:text-fg"
+              className="ui-zh mt-6 min-h-11 border border-line px-4 py-2 text-muted hover:border-mist hover:text-fg"
             >
               {t.archive.clearAll}
             </button>

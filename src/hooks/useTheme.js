@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react'
 
 const KEY = 'mp-theme'
-const THEME_COLOR = { dark: '#17191F', light: '#EEE8DE' }
+const THEME_COLOR = { dark: '#19191F', light: '#EEE8DE' }
 
 function current() {
   if (typeof document === 'undefined') return 'dark'

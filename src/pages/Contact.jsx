@@ -81,7 +81,7 @@ export default function Contact() {
                 {ready && (
                   <a
                     href={mailto(t.contact.subject(isEn ? s.en : s.title))}
-                    className="ui-zh mt-6 inline-flex items-center gap-1.5 text-mist hover:text-fg"
+                    className="tap ui-zh mt-6 inline-flex items-center gap-1.5 self-start text-mist hover:text-fg"
                   >
                     {t.contact.mailWithSubject} <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
                   </a>

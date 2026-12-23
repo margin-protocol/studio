@@ -1,0 +1,36 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>MARGIN PROTOCOL</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@400;700&display=swap">
+<style>
+body{margin:0}
+.cover{position:relative;width:960px;height:288px;overflow:hidden;color:var(--mp-fg);background:var(--mp-bg);font-family:var(--mp-font)}
+.cover svg{position:absolute;inset:0}
+.cover div{position:absolute;left:var(--mp-s6);bottom:var(--mp-s6);width:440px}
+.cover b{display:block;font-size:72px;line-height:.95;font-weight:700;letter-spacing:0}
+.cover p{margin:var(--mp-s4) 0 0;font-size:14px;line-height:1.5;color:var(--mp-muted)}
+.page{fill:var(--mp-fill)}.margin{fill:var(--mp-accent)}.note{fill:var(--mp-soft)}.slip{fill:var(--mp-edge)}
+.rule{stroke:var(--mp-on-fill);stroke-width:1}.ref{stroke:var(--mp-fg);stroke-width:1}.dot{fill:var(--mp-fg)}
+</style>
+</head>
+<body>
+<div class="cover">
+<!-- 色塊：mp-fill 288×216（一頁）、mp-accent 48×288（頁邊）、mp-soft 112×176（註記）、mp-edge 112×96
+     排法：一頁從上緣掉下來，頁邊貫穿上下，註記靠右下出血；像攤開的書往右邊看
+     圖樣：四條細線。README 說「一段一條線、不疊雙線」，所以是正文的行，其中一條越過頁邊，連到註記
+     尺寸：間距 mp-s5、mp-s4，寬高取 mp-s7、mp-s8、mp-s9 的倍數，直角 mp-r0 -->
+<svg viewBox="0 0 960 288" width="960" height="288" aria-hidden="true">
+<rect class="page" x="496" y="0" width="288" height="216"/>
+<rect class="margin" x="784" y="0" width="48" height="288"/>
+<rect class="slip" x="848" y="0" width="112" height="96"/>
+<rect class="note" x="848" y="112" width="112" height="176"/>
+<path class="rule" d="M520 96H760M520 120H760M520 144H784M520 168H664"/>
+<path class="ref" d="M832 144H888"/><rect class="dot" x="888" y="140" width="8" height="8"/>
+</svg>
+<div><b>MARGIN<br>PROTOCOL</b><p>一間創作工作室，每件作品各有長相，底下是同一套規則。</p></div>
+</div>
+</body>
+</html>

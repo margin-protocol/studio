@@ -50,7 +50,7 @@ export default function WorkDetail() {
   return (
     <Page>
       <div className="mx-auto max-w-5xl px-5 pt-10 sm:px-8">
-        <Link to={lp('/archive')} className="ui-zh inline-flex items-center gap-2 text-muted hover:text-fg">
+        <Link to={lp('/archive')} className="tap ui-zh inline-flex min-h-6 items-center gap-2 text-muted hover:text-fg">
           <ArrowLeft size={14} strokeWidth={1.5} aria-hidden="true" /> {t.work.back}
         </Link>
       </div>
@@ -92,12 +92,12 @@ export default function WorkDetail() {
               ))}
 
               {work.tags?.length > 0 && (
-                <ul className="mt-8 flex flex-wrap gap-2" aria-label={t.work.keywords}>
+                <ul className="mt-8 flex flex-wrap gap-2.5" aria-label={t.work.keywords}>
                   {work.tags.map((tag) => (
                     <li key={tag}>
                       <Link
                         to={lp(`/archive?q=${encodeURIComponent(tag)}`)}
-                        className="file-code border border-line px-2.5 py-1 normal-case text-muted hover:border-mist hover:text-fg"
+                        className="file-code inline-flex min-h-9 items-center border border-line px-3 normal-case text-muted hover:border-mist hover:text-fg"
                       >
                         #{tag}
                       </Link>
@@ -111,7 +111,7 @@ export default function WorkDetail() {
               <dl className="border-t border-line">
                 {meta.map(([k, v]) => (
                   <div key={k} className="flex items-baseline justify-between gap-4 border-b border-line py-3 text-sm">
-                    <dt className="text-muted">{k}</dt>
+                    <dt className="shrink-0 text-muted">{k}</dt>
                     <dd className="text-right">{v}</dd>
                   </div>
                 ))}

@@ -1,0 +1,24 @@
+<!-- @dsCard group="排版" height=300 subtitle="標題：大編號帶段落，照語意換行" -->
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Heading</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;600;700&family=Noto+Serif+TC:wght@400;600;700&display=swap">
+<style>body{margin:0}.pad{padding:28px 24px}</style>
+</head>
+<body>
+<div class="mp pad">
+  <div class="mp-head">
+    <span class="mp-head__no" aria-hidden="true">01</span>
+    <h2 class="mp-h2">在真正開始之前，<wbr>先讀幾頁。</h2>
+    <p class="mp-body mp-head__more">標題只在標點或意思斷開的地方換行。編號、標題大小、底下這條線，每一段都一樣。</p>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:24px 56px;padding-top:24px">
+    <figure><p class="mp-h3" style="width:188px;word-break:keep-all;text-wrap:wrap">每一件作品，<wbr>都有自己的入口。</p><figcaption class="mp-small mp-faint" style="margin-top:8px">要這樣：在逗號後面換行</figcaption></figure>
+    <figure><p class="mp-h3" style="width:188px;word-break:break-all;overflow-wrap:normal;text-wrap:wrap">每一件作品，都有自己的入口。</p><figcaption class="mp-small mp-faint" style="margin-top:8px">不要這樣：把「自己」切成兩半</figcaption></figure>
+  </div>
+</div>
+</body>
+</html>

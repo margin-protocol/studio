@@ -389,7 +389,7 @@ function render(page) {
     .replace(
       /[ \t]*<!-- NOSCRIPT:START -->[\s\S]*?<!-- NOSCRIPT:END -->/,
       `    <noscript>
-      <div style="padding:2rem;color:#F0EAE0;background:#17191F;font-family:serif;line-height:1.8">
+      <div style="padding:2rem;color:#EAE4DA;background:#19191F;font-family:serif;line-height:1.8">
         ${page.body.trim()}
         <p>${L[lang].noscript}</p>
       </div>
