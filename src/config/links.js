@@ -10,7 +10,7 @@
 export const links = {
   littleDays: 'https://little-days-793.pages.dev/',
 
-  // GitHub 帳號 margin-protocol（2026-11 由 xia-mumu 改名）
+  // GitHub 帳號 margin-protocol（2026-11 改名，改名前的網址已經失效）
   offPage: 'https://margin-protocol.github.io/Off-Page/',
 
   lexnote: 'https://margin-protocol.github.io/lexnote/',
