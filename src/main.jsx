@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
 import App from './App.jsx'
 import { initialLanguageRedirect } from './i18n/redirect.js'
+import './fonts.css'
 import './index.css'
 
 const basename = import.meta.env.BASE_URL.replace(/\/$/, '')
