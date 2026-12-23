@@ -147,6 +147,11 @@ git push
 
 約 1–2 分鐘後網站自動更新。進度可在 Actions 分頁查看。
 
+### 開 PR 時的自動檢查
+
+- `.github/workflows/check.yml`：開 PR 時先試著打包一次、看套件有沒有已知的嚴重漏洞，不會部署。綠燈再合併。
+- `.github/dependabot.yml`：每個月開一個 PR 把套件的小改版一起更新，合不合併都可以；大改版不會自動更新。
+
 ### 網址路徑說明
 
 - 因為網站在 `/studio/` 底下，`vite.config.js` 的 `base` 設為 `'/studio/'`。
