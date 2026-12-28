@@ -366,7 +366,7 @@ export const works = [
     subtitle: 'KNOWLEDGE PROTOCOL',
     category: 'knowledge',
     status: 'live',
-    releaseDate: null,
+    releaseDate: '2026-12-28',
     summary: '研究所裡的 AI 概念失控了。和失憶的機器「零」從頭學起，學會一個，就收容一個。零基礎也能玩的 AI 學習遊戲。',
     description: [
       '知識協定是一款用劇情學 AI 的網頁遊戲，內容對應 iPAS AI 應用規劃師初級。你在地下一樓醒來，角落的舊機器「零」被清空了記憶，和你一樣什麼都不懂，你們一層一層往上學。',
