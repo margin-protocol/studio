@@ -59,6 +59,7 @@ function GeneratedCover({ motif, code, large, label }) {
         {motif === 'chairs' && <Chairs />}
         {motif === 'cards' && <Cards />}
         {motif === 'spread' && <Spread />}
+        {motif === 'core' && <Core />}
         {(!motif || motif === 'door') && <Door />}
       </g>
 
@@ -246,6 +247,37 @@ function Spread() {
           />
         )
       })}
+    </>
+  )
+}
+
+/* 知識協定：機器「零」的核心，外圈十二格是十二章，學會的會亮起 */
+function Core() {
+  const learned = 5
+  return (
+    <>
+      <path d="M184 36 A90 90 0 0 0 126 175" fill="none" stroke={stroke} strokeWidth="1" />
+      <path d="M216 36 A90 90 0 0 1 274 175" fill="none" stroke={bronze} strokeWidth="0.9" />
+      {Array.from({ length: 12 }, (_, i) => {
+        const on = i < learned
+        return (
+          <rect
+            key={i}
+            x="191"
+            y="54"
+            width="18"
+            height="9"
+            transform={`rotate(${i * 30} 200 125)`}
+            fill={on ? stroke : 'none'}
+            fillOpacity={on ? 0.55 : 0}
+            stroke={on ? stroke : bronze}
+            strokeWidth="0.9"
+          />
+        )
+      })}
+      <circle cx="200" cy="125" r="34" fill="none" stroke="var(--mp-line)" strokeWidth="1" />
+      <circle cx="200" cy="125" r="24" fill={stroke} fillOpacity="0.35" stroke={stroke} strokeWidth="0.9" />
+      <circle cx="200" cy="125" r="8" fill="none" stroke={fg} strokeOpacity="0.8" strokeWidth="1" />
     </>
   )
 }

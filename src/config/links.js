@@ -21,6 +21,9 @@ export const links = {
   // 偶然成像 FRAME / SHUFFLE：岔頁的抽卡工具頁
   frameShuffle: 'https://margin-protocol.github.io/Off-Page/frame.html',
 
+  // 知識協定：用劇情學 AI 的網頁遊戲（網址就是遊戲本體，所以不另外填 playKey）
+  knowledgeProtocol: 'https://margin-protocol.github.io/knowledge-protocol/',
+
   // 手機小工具介紹在岔頁的工具頁
   phoneWidget: 'https://margin-protocol.github.io/Off-Page/tools.html#tool-widget',
 

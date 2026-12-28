@@ -18,7 +18,7 @@
  *   playKey      遊玩連結代號（可省略），有填才會顯示「前往遊玩」
  *   cover        封面圖片路徑，例如 '/covers/little-days.webp'（放在 public/covers/）
  *                填 null 時使用程式產生的幾何封面
- *   motif        幾何封面圖樣：'calendar' | 'pages' | 'lattice' | 'void' | 'door' | 'phone' | 'chairs' | 'cards' | 'spread'
+ *   motif        幾何封面圖樣：'calendar' | 'pages' | 'lattice' | 'void' | 'door' | 'phone' | 'chairs' | 'cards' | 'spread' | 'core'
  *   ogImage      作品頁專屬分享圖（可省略，1200×630），例如 '/works/<id>/og.jpg'；沒填用全站分享圖
  *   gallery      作品圖集（可省略）：[{ src: '/works/<id>/01.webp', alt: '圖片說明' }]，圖片放在 public/works/<id>/
  *   featured     是否顯示在首頁精選
@@ -356,6 +356,37 @@ export const works = [
         'Eleven themed decks run from romance and everyday life to noir, wuxia and neon — more than a thousand cards in all. Free, no sign-up, and your character settings stay in your own browser.',
       ],
       tags: ['card draw', 'image prompts', 'visual storytelling', 'AI art', 'characters', 'tool'],
+    },
+    featured: false,
+  },
+  {
+    id: 'knowledge-protocol',
+    code: 'MP-010',
+    title: '知識協定',
+    subtitle: 'KNOWLEDGE PROTOCOL',
+    category: 'knowledge',
+    status: 'live',
+    releaseDate: null,
+    summary: '研究所裡的 AI 概念失控了。和失憶的機器「零」從頭學起，學會一個，就收容一個。零基礎也能玩的 AI 學習遊戲。',
+    description: [
+      '知識協定是一款用劇情學 AI 的網頁遊戲，內容對應 iPAS AI 應用規劃師初級。你在地下一樓醒來，角落的舊機器「零」被清空了記憶，和你一樣什麼都不懂，你們一層一層往上學。',
+      '全部共 12 章、61 個觀念。每個觀念都先用生活情境讓你猜，聽懂之後換你教零，再拿剛學會的東西去收容幻覺體、過擬合體這些異常體。答題前要先選自己有多確定，越有把握，答對打得越重，答錯也傷得越重。',
+      '學完三章會開放「下潛」，在七層隨機戰鬥裡收集模組、挑戰首領。想直接準備考試，也有刷題、錯題複習、知識圖譜和模擬考。題目都是原創練習題，非官方試題，與 iPAS 主辦單位無關。',
+    ],
+    tags: ['AI', 'iPAS', 'AI 應用規劃師', '學習', '證照', '刷題', '小遊戲', 'game'],
+    linkKey: 'knowledgeProtocol',
+    cover: null,
+    motif: 'core',
+    en: {
+      title: 'Knowledge Protocol',
+      subtitle: 'Learn it, contain it',
+      summary: 'The AI concepts in the institute have broken loose. Start from nothing with Zero, a machine that has lost its memory, and contain each concept by learning it. An AI learning game for complete beginners.',
+      description: [
+        'Knowledge Protocol is a browser game that teaches AI through story, following the syllabus of Taiwan\'s entry-level iPAS AI Application Planner exam. You wake on the first basement floor beside Zero, an old machine whose memory has been wiped. It knows as little as you do, so the two of you learn your way through, floor by floor.',
+        'There are 12 chapters and 61 concepts. Each one opens with an everyday situation and a guess; once it makes sense, you teach it back to Zero, then use it to contain anomalies such as Mirage and Overfit. Before every answer you choose how sure you are: the more certain, the harder you hit when right, and the more it hurts when wrong.',
+        'Finishing three chapters opens the Dive: seven floors of randomised battles, with modules to collect and a boss to face. If you are here for the exam, there are also practice questions, mistake review, a knowledge map and mock exams. All questions are original practice material, not official ones, and the game is not affiliated with the iPAS organisers. Played in Traditional Chinese.',
+      ],
+      tags: ['AI', 'iPAS', 'learning', 'certification', 'practice questions', 'mini-game', 'game'],
     },
     featured: false,
   },
